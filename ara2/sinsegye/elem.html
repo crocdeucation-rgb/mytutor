@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>아라 2.0 — 초등 학생</title>
+<link rel="stylesheet" href="app.css">
+<style>
+body{background:#FFF9EE}
+.wrap{max-width:1080px;margin:0 auto;padding:24px 28px 60px}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.top .mk{width:44px;height:44px;border-radius:14px;background:var(--sun);color:#fff;display:grid;place-items:center;font-weight:900;font-size:14px;box-shadow:0 6px 14px -6px rgba(255,176,32,.7)}
+.top b{font-size:19px;font-weight:800;display:block;letter-spacing:-.04em}.top small{font-size:12px;color:var(--ink3);font-weight:700}
+.top .seg{margin-left:auto}
+.big{border-radius:24px;padding:24px;background:linear-gradient(135deg,#FFB020,#FF8A3D);color:#fff;position:relative;overflow:hidden}
+.big:after{content:"";position:absolute;right:-40px;bottom:-60px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.14)}
+.big .chip{background:rgba(255,255,255,.25);color:#fff}
+.big h2{font-size:25px;font-weight:900;letter-spacing:-.05em;margin:10px 0 6px;line-height:1.3}
+.big p{font-size:13.5px;opacity:.9}
+.big .row2{display:flex;align-items:center;gap:12px;margin-top:16px;position:relative;z-index:1}
+.big .row2 .av{width:40px;height:40px;background:#fff;color:#FF8A3D;font-size:14px}
+.big .row2 b{font-size:14px}.big .row2 small{display:block;font-size:11.5px;opacity:.85}
+.big .btn{margin-left:auto;background:#fff;color:#D2600A}
+.c2{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;margin-top:16px}
+.card{border-radius:22px;border-color:#F3E6CC}
+.up{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border-radius:20px;border:3px dashed #FFD48A;background:#FFF6E2;padding:22px;text-align:center;cursor:pointer;min-height:150px}
+.up .ic{font-size:36px}.up b{font-size:16px;font-weight:900;color:#B86A00}.up small{font-size:12px;color:var(--ink3)}
+.up img{max-width:100%;max-height:150px;border-radius:12px}
+.fb{display:flex;gap:10px;align-items:flex-start;padding:12px;border-radius:14px;margin-top:8px}
+.fb.good{background:#EAF8EF}.fb.fix{background:#FFF1E6}
+.fb .ic{font-size:22px;line-height:1}
+.fb b{font-size:13.5px;display:block}.fb p{font-size:13px;color:var(--ink2)}
+.stamps{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px}
+.stamps span{aspect-ratio:1;border-radius:50%;border:2px dashed #F0D9AE;display:grid;place-items:center;font-size:20px;background:#fff}
+.stamps span.on{border:0;background:#FFE3A6;animation:pop .3s}
+@keyframes pop{from{transform:scale(.6)}}
+.tsk{display:flex;align-items:center;gap:12px;padding:12px;border-radius:16px;background:#fff;border:1px solid #F3E6CC;margin-top:8px}
+.tsk .ck{width:28px;height:28px;border-radius:9px;border:2px solid #F0D9AE;display:grid;place-items:center;font-weight:900;color:#fff;flex:none}
+.tsk.done .ck{background:var(--mat);border-color:var(--mat)}
+.tsk.done b{text-decoration:line-through;color:var(--ink3)}
+.tsk b{font-size:14px;display:block}.tsk small{font-size:12px;color:var(--ink3)}
+@media (max-width:760px){.wrap{padding:16px 14px 40px}.c2{grid-template-columns:1fr}.top{flex-wrap:wrap}.top .seg{margin-left:0;width:100%}.top .seg button{flex:1}.big h2{font-size:21px}.stamps{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style></head>
+<body>
+<div class="wrap">
+  <div class="top"><div class="mk">아라</div><div><b id="hello">서윤아, 오늘은 수학 라이브 날!</b><small id="who">초5 · 고학년 · 한 번에 40분 · 주 2회</small></div>
+    <div class="seg"><button onclick="lv('lo')">저학년 (초1~3) · 30분</button><button class="on" onclick="lv('hi')">고학년 (초4~6) · 40분</button></div></div>
+
+  <div class="big">
+    <span class="chip" id="bWhen">오늘 17:00 · 40분</span>
+    <h2 id="bTitle">분수가 보이는 수학 ④ — 피자로 나누면 쉬워져</h2>
+    <p id="bDesc">학교 진도랑 상관없이, 분수를 그림으로 이해하는 시리즈예요</p>
+    <div class="row2"><div class="av" id="bAv">도</div><div><b id="bT">도윤 쌤</b><small id="bV">친구 940명이 같이 봐요</small></div><button class="btn lg" onclick="enter()">▶ 입장하기</button></div>
+  </div>
+
+  <div class="c2">
+    <div class="card">
+      <div class="hd"><h3>📷 공책 사진 올리기</h3><span class="chip sun" id="upChip">수업 끝나고 한 장</span></div>
+      <label class="up" for="ef"><span class="ic">📒</span><b>여기를 눌러 공책을 찍어요</b><small>내일 아침에 코치 선생님이 빨간 펜으로 봐 줘요</small><span id="efPrev"></span></label>
+      <input id="ef" type="file" accept="image/*" class="hide" onchange="up(this)">
+      <div class="hd" style="margin:18px 0 6px"><h3>지난 공책 첨삭 <span class="sub" id="lastT">독서 논술 ③ · 12/2</span></h3><span style="font-size:22px">🌟🌟🌟</span></div>
+      <div class="fb good"><span class="ic">👍</span><div><b>잘했어요</b><p id="good">주인공 마음이 바뀐 장면을 화살표로 이어 쓴 게 아주 좋아요!</p></div></div>
+      <div class="fb fix"><span class="ic">✏️</span><div><b>하나만 고쳐 볼까?</b><p id="fix">"왜 그렇게 생각했는지"를 한 줄만 더 써 보자. 다음 시간 첫 질문이에요.</p></div></div>
+    </div>
+    <div class="stack">
+      <div class="card">
+        <div class="hd"><h3>🏫 학교 숙제 · 수행 챙기기</h3><span class="chip gray">엄마가 알림장 사진 올리면 자동</span></div>
+        <div id="tasks"></div>
+      </div>
+      <div class="card">
+        <div class="hd"><h3>🎟 이번 달 도장</h3><span class="cap2" style="font-size:12px;color:var(--ink3);font-weight:700"><b id="stN">5</b>/8 · 다 모으면 캐릭터 옷 한 벌</span></div>
+        <div class="stamps" id="stamps"></div>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="app.js"></script>
+<script>
+var D={
+ hi:{hello:'서윤아, 오늘은 수학 라이브 날!',who:'초5 · 고학년 · 한 번에 40분 · 주 2회',when:'오늘 17:00 · 40분',title:'분수가 보이는 수학 ④ — 피자로 나누면 쉬워져',desc:'학교 진도랑 상관없이, 분수를 그림으로 이해하는 시리즈예요',av:'도',t:'도윤 쌤',v:'친구 940명이 같이 봐요',last:'독서 논술 ③ · 12/2',
+   good:'주인공 마음이 바뀐 장면을 화살표로 이어 쓴 게 아주 좋아요!',fix:'"왜 그렇게 생각했는지"를 한 줄만 더 써 보자. 다음 시간 첫 질문이에요.',
+   tasks:[['국어 수행 · 독서 감상문','12/8(월) 제출 · 코치가 초안 봐 줘요',0],['수학 단원평가 · 분수의 곱셈','12/10(수) · 라이브 ④에서 미리 연습',0],['알림장 · 받아쓰기 아님','12/3 확인 완료',1]]},
+ lo:{hello:'하준아, 오늘은 그림책 읽기 날!',who:'초2 · 저학년 · 한 번에 30분 · 주 1회',when:'오늘 16:00 · 30분',title:'그림책 소리 내어 읽기 ② — 큰 소리로 또박또박',desc:'읽고, 말하고, 공책에 그림 한 장 그려요',av:'봄',t:'봄비 쌤',v:'친구 640명이 같이 봐요',last:'그림책 읽기 ① · 11/26',
+   good:'주인공 얼굴을 크게 그리고 기분을 써 준 거 최고예요!',fix:'문장 끝에 마침표(.)를 꼭 찍어 보자.',
+   tasks:[['받아쓰기 3급','12/5(금) · 엄마가 알림장 올려 줬어요',0],['가을 그림 그려 오기','12/4(목) · 미술',0],['독서록 1권','이번 주 · 완료',1]]}
+};
+var cur='hi';
+function lv(k){cur=k;var d=D[k];
+  ['hello','who'].forEach(function(x){document.getElementById(x).textContent=d[x]});
+  document.getElementById('bWhen').textContent=d.when;document.getElementById('bTitle').textContent=d.title;document.getElementById('bDesc').textContent=d.desc;
+  document.getElementById('bAv').textContent=d.av;document.getElementById('bT').textContent=d.t;document.getElementById('bV').textContent=d.v;
+  document.getElementById('lastT').textContent=d.last;document.getElementById('good').textContent=d.good;document.getElementById('fix').textContent=d.fix;
+  document.getElementById('tasks').innerHTML=d.tasks.map(function(t,i){return '<button class="tsk'+(t[2]?' done':'')+'" style="width:100%;text-align:left" onclick="tk(this)"><span class="ck">'+(t[2]?'✓':'')+'</span><div><b>'+t[0]+'</b><small>'+t[1]+'</small></div></button>'}).join('');
+  document.querySelectorAll('.top .seg button').forEach(function(b,i){b.classList.toggle('on',(i===0)===(k==='lo'))});
+}
+function tk(b){b.classList.toggle('done');b.querySelector('.ck').textContent=b.classList.contains('done')?'✓':'';toast(b.classList.contains('done')?'다 했다! 엄마에게도 알려 줄게 🎉':'다시 할 일로 돌렸어요')}
+var st=5;function drawSt(){var h='';for(var i=0;i<8;i++)h+='<span class="'+(i<st?'on':'')+'">'+(i<st?['⭐','🍀','🌈','🐣','🎈','🍓','🌻','🚀'][i]:'')+'</span>';document.getElementById('stamps').innerHTML=h;document.getElementById('stN').textContent=st}
+function up(inp){var f=inp.files[0];if(!f)return;var r=new FileReader();r.onload=function(){document.getElementById('efPrev').innerHTML='<img src="'+r.result+'" alt="올린 공책">'};r.readAsDataURL(f);
+  document.getElementById('upChip').textContent='올렸어요 ✓';if(st<8){st++;drawSt()}toast('공책 사진을 받았어요! 도장 하나 쾅 🎟')}
+function enter(){toast('라이브에 들어가요 — 들어가면 출석 도장이 자동으로 찍혀요');setTimeout(function(){shell('live')},700)}
+lv('hi');drawSt();
+</script>
+</body></html>

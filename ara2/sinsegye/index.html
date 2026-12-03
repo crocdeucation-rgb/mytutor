@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<title>아라 2.0 — 프로젝트 신세계</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 52 52'%3E%3Crect width='52' height='52' rx='12' fill='%233A3D8F'/%3E%3Ctext x='26' y='33' text-anchor='middle' font-size='16' font-weight='900' fill='%23B6E34A' font-family='sans-serif'%3E2.0%3C/text%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}html,body{height:100%}
+body{font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo",sans-serif;background:#20233F;overflow:hidden}
+body.mob{background:radial-gradient(900px 500px at 50% -10%,#2C3060 0%,#20233F 60%)}
+.bar{position:fixed;top:10px;left:0;right:0;z-index:9999;display:flex;justify-content:center;gap:10px;pointer-events:none;flex-wrap:wrap;padding:0 8px}
+.tgl,.dev{pointer-events:auto;background:rgba(32,35,63,.94);border-radius:999px;padding:5px;display:flex;gap:4px;box-shadow:0 8px 24px -8px rgba(0,0,0,.5);max-width:100%;overflow-x:auto;scrollbar-width:none}
+.tgl::-webkit-scrollbar{display:none}
+.tgl button,.dev button{border:0;background:none;color:rgba(255,255,255,.62);font-size:12.5px;font-weight:800;padding:8px 14px;border-radius:999px;cursor:pointer;font-family:inherit;white-space:nowrap;display:flex;align-items:center;gap:6px}
+.tgl button.on{background:#B6E34A;color:#20233F}
+.tgl button:not(.on):hover,.dev button:not(.on):hover{color:#fff}
+.dev button.on{background:#fff;color:#20233F}
+.tgl .tag{font-size:10.5px;font-weight:900;color:#B6E34A;padding:0 8px 0 10px;display:flex;align-items:center;white-space:nowrap}
+.fr{position:fixed;left:0;right:0;top:62px;width:100%;height:calc(100vh - 62px);border:0;display:none;background:#F5F6FA}
+.fr.on{display:block}
+.fr.on.mobf{left:50%;right:auto;top:70px;transform:translateX(-50%);width:402px;height:min(844px,calc(100vh - 86px));border:10px solid #111826;border-radius:40px;box-shadow:0 34px 80px -22px rgba(0,0,0,.65)}
+@media (max-width:760px){
+  html,body{overflow:visible;height:auto}
+  body{display:flex;flex-direction:column;min-height:100dvh}
+  .dev{display:none}
+  .bar{position:static;padding:8px 8px 6px}
+  .fr{position:static;height:calc(100dvh - 56px)}
+  .fr.on.mobf{width:100%;height:calc(100dvh - 56px);border:0;border-radius:0;transform:none;left:0}
+}
+</style></head>
+<body>
+<div class="bar">
+  <div class="tgl" id="tgl">
+    <span class="tag">아라 2.0 · 신세계</span>
+    <button data-v="mid" class="on">📘 중등</button>
+    <button data-v="elem">🧒 초등</button>
+    <button data-v="live">🔴 라이브</button>
+    <button data-v="parent">💬 학부모</button>
+    <button data-v="coach">🧑‍🏫 코치 어드민</button>
+    <button data-v="map">🧭 구조</button>
+  </div>
+  <div class="dev" id="dev"><button data-d="mob">📱 모바일</button><button data-d="pc" class="on">💻 PC</button></div>
+</div>
+<iframe class="fr on" id="f-mid" src="mid.html" title="중등"></iframe>
+<iframe class="fr" id="f-elem" data-src="elem.html" title="초등"></iframe>
+<iframe class="fr" id="f-live" data-src="live.html" title="라이브"></iframe>
+<iframe class="fr" id="f-parent" data-src="parent.html" title="학부모"></iframe>
+<iframe class="fr" id="f-coach" data-src="coach.html" title="코치 어드민"></iframe>
+<iframe class="fr" id="f-map" data-src="map.html" title="구조"></iframe>
+<script>
+var dev='pc',cur='mid';
+function sw(v,page){
+  cur=v;
+  document.querySelectorAll('#tgl button').forEach(function(b){b.classList.toggle('on',b.dataset.v===v)});
+  document.querySelectorAll('.fr').forEach(function(f){
+    var on=f.id==='f-'+v;
+    if(on&&!f.getAttribute('src'))f.setAttribute('src',f.dataset.src);
+    f.classList.toggle('on',on);f.classList.toggle('mobf',on&&dev==='mob');
+  });
+  if(page){var f=document.getElementById('f-'+v);var send=function(){f.contentWindow.postMessage({page:page},'*')};if(f.contentDocument&&f.contentDocument.readyState==='complete')send();else f.addEventListener('load',send,{once:true})}
+  try{history.replaceState(null,'','#'+v+(dev==='mob'?'-m':''))}catch(_){}
+}
+function dv(d){dev=d;document.body.classList.toggle('mob',d==='mob');document.querySelectorAll('#dev button').forEach(function(b){b.classList.toggle('on',b.dataset.d===d)});sw(cur)}
+document.getElementById('tgl').addEventListener('click',function(e){var b=e.target.closest('button');if(b)sw(b.dataset.v)});
+document.getElementById('dev').addEventListener('click',function(e){var b=e.target.closest('button');if(b)dv(b.dataset.d)});
+window.addEventListener('message',function(e){if(e.data&&e.data.sg)sw(e.data.sg,e.data.extra)});
+(function(){var h=location.hash.slice(1);if(!h)return;var m=/-m$/.test(h);h=h.replace(/-m$/,'');if(document.getElementById('f-'+h)){if(m)dv('mob');sw(h)}})();
+</script>
+</body></html>

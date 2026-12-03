@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>아라 2.0 — 코치 어드민</title>
+<link rel="stylesheet" href="app.css">
+<style>
+.side{background:linear-gradient(180deg,#20233F 0%,#191B33 100%)}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.kp{border-radius:16px;background:#fff;border:1px solid var(--line);padding:16px;box-shadow:var(--sh);text-align:left;transition:.15s}
+.kp:hover{border-color:var(--ind)}
+.kp small{font-size:12px;color:var(--ink3);font-weight:700;display:block}
+.kp b{display:block;font-size:28px;font-weight:900;letter-spacing:-.05em;margin-top:2px}
+.kp em{font-style:normal;font-size:11.5px;font-weight:800}
+.q{display:grid;grid-template-columns:330px minmax(0,1fr);gap:16px;align-items:start}
+.ql{display:flex;flex-direction:column;gap:8px}
+.qi{display:flex;gap:10px;align-items:center;text-align:left;border-radius:14px;border:1px solid var(--line);background:#fff;padding:12px;transition:.15s;width:100%}
+.qi:hover{border-color:var(--ink3)}
+.qi.on{border-color:var(--ind);box-shadow:0 0 0 3px var(--ind-l)}
+.qi .ty{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;font-size:12px;font-weight:900;flex:none}
+.qi .tt{flex:1;min-width:0}
+.qi b{display:block;font-size:13.5px;font-weight:800}.qi small{display:block;font-size:11.5px;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qi .sla{font-size:11px;font-weight:900;text-align:right;flex:none}
+.sla.warn{color:var(--red)}.sla.ok{color:var(--ink3)}
+.wb{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;align-items:start}
+.rsel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.rsel label{font-size:12px;font-weight:800;color:var(--ink2)}
+.rsel select{width:100%;height:36px;border-radius:9px;border:1px solid var(--line);padding:0 8px;margin-top:4px;background:#fff}
+.tpl{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 8px}
+.tpl button{height:28px;padding:0 10px;border-radius:99px;background:var(--line2);font-size:11.5px;font-weight:800;color:var(--ink2)}
+.tpl button:hover{background:var(--ind-s);color:var(--ind)}
+textarea.cm{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px;resize:vertical;min-height:120px;font-size:13px;line-height:1.6}
+.draft2{border:1px solid var(--line);border-radius:14px;padding:16px 18px;font-size:13.5px;line-height:1.9;color:var(--ink2);background:#fff}
+.ai{display:flex;gap:8px;align-items:flex-start;background:var(--ind-s);border-radius:12px;padding:10px 12px;font-size:12.5px;color:var(--ind);margin-bottom:12px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{font-size:11.5px;color:var(--ink3);font-weight:800;text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}
+td{padding:11px 8px;border-bottom:1px solid var(--line2);vertical-align:middle}
+td b{font-weight:800}
+.lvbox{border-radius:16px;background:#14162A;color:#E9EAF5;padding:18px}
+.lvbox .n{font-size:34px;font-weight:900;letter-spacing:-.05em;color:#fff}
+.flag{display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line2)}
+.flag:first-child{border-top:0}
+.flag .tt{flex:1;min-width:0}.flag .tt b{font-size:13px;display:block}.flag .tt small{font-size:12px;color:var(--ink3)}
+.done-msg{text-align:center;padding:50px 20px;color:var(--ink3)}
+.done-msg b{display:block;font-size:18px;color:var(--ink);margin-bottom:4px}
+.pw2{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.pw2 .d{border-radius:12px;background:var(--line2);padding:6px;min-height:170px;display:flex;flex-direction:column;gap:5px}
+.pw2 .d>span{font-size:11px;font-weight:800;color:var(--ink3);padding:2px}
+.pw2 .b{border-radius:8px;background:#fff;border-left:4px solid var(--ind);padding:6px 7px;font-size:11px;font-weight:800;line-height:1.35}
+.pw2 .b small{display:block;font-weight:700;color:var(--ink3);font-size:10px}
+.pw2 .b.by{background:var(--lime-s)}.pw2 .b.nw{animation:nw2 1.6s}
+@keyframes nw2{0%{box-shadow:0 0 0 3px var(--lime)}100%{box-shadow:none}}
+.cchips2{display:flex;gap:6px;flex-wrap:wrap}.cchips2 button{height:30px;padding:0 11px;border-radius:99px;background:var(--ind-s);color:var(--ind);font-size:12px;font-weight:800}
+@media (max-width:760px){.pw2{grid-template-columns:repeat(7,130px);overflow-x:auto}}
+@media (max-width:760px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.q,.wb{grid-template-columns:1fr}.tbl{overflow-x:auto}table{min-width:640px}}
+</style></head>
+<body>
+<div class="mtop"><div class="mk">아라</div><div><b>코치 어드민</b><small>김튜터 코치 · 담당 120명</small></div><button class="bell" onclick="go('q')">✎<i id="qBadgeM">7</i></button></div>
+<div class="app">
+  <aside class="side">
+    <div class="brand"><div class="mk">아라</div><div><b>아라 2.0 <span class="chip lime" style="height:18px;font-size:9.5px;margin-left:4px">COACH</span></b><small>코치 = 담당 튜터</small></div></div>
+    <button class="nav on" data-go="today"><span class="ic">⌂</span>오늘 할 일</button>
+    <button class="nav" data-go="q"><span class="ic">✎</span>첨삭 대기열<span class="bd" id="qBadge">7</span></button>
+    <button class="nav" data-go="plan"><span class="ic">▦</span>플래너 담기<span class="bd l">엔진</span></button>
+    <button class="nav" data-go="radar"><span class="ic">◎</span>수행 레이더<span class="bd l">새 공지 2</span></button>
+    <button class="nav" data-go="live"><span class="ic">◉</span>라이브 운영<span class="bd">LIVE</span></button>
+    <button class="nav" data-go="sam"><span class="ic">↗</span>쌤이다 전환<span class="bd l">3</span></button>
+    <button class="nav" data-go="stu"><span class="ic">☰</span>담당 학생</button>
+    <div class="me" style="background:rgba(255,255,255,.06)"><div class="av">김</div><div><b>김튜터 코치</b><small>중등 국어·수학 · 담당 120명</small></div></div>
+  </aside>
+  <main class="main">
+
+  <!-- 오늘 할 일 -->
+  <section data-page="today">
+    <div class="ph"><div><h1>오늘 할 일</h1><p>12월 3일 수요일 · 담당 120명 중 손이 필요한 것만 · 첨삭 마감은 업로드 후 다음 날 오전</p></div><div class="act"><button class="btn pri" data-go="q">첨삭 시작하기</button></div></div>
+    <div class="kpis">
+      <button class="kp" data-go="q"><small>첨삭 대기</small><b id="kQ">7</b><em style="color:var(--red)">마감 임박 2</em></button>
+      <button class="kp" data-go="radar"><small>새 수행 공지</small><b>2</b><em style="color:var(--ind)">플랜 배포 대기</em></button>
+      <button class="kp" data-go="live"><small>오늘 라이브 출석</small><b>91%</b><em style="color:var(--ink3)">2회 연속 미출석 3명</em></button>
+      <button class="kp" data-go="sam"><small>쌤이다 전환 후보</small><b>3</b><em style="color:var(--mat)">중3 상위권</em></button>
+    </div>
+    <div class="grid g2">
+      <div class="card"><div class="hd"><h3>마감 임박 첨삭</h3><button class="btn soft sm" data-go="q">대기열</button></div>
+        <div class="row"><span class="chip sun">수행</span><div class="tt"><b>김민준 · 국어 논설문 수정본</b><small>오늘 22:00 마감 → 내일 08:00까지 첨삭</small></div><span class="chip red">D-6</span></div>
+        <div class="row"><span class="chip k">필기</span><div class="tt"><b>오지안 · 국어 문해력 ③</b><small>어제 22:31 업로드 · 오전 마감 2시간 남음</small></div><button class="btn ghost sm" onclick="openQ(1)">첨삭</button></div>
+        <div class="row"><span class="chip m">필기</span><div class="tt"><b>정우진 · 수학 개념 ②</b><small>재업로드 (흐림) · 오전 마감</small></div><button class="btn ghost sm" onclick="openQ(2)">첨삭</button></div>
+      </div>
+      <div class="card"><div class="hd"><h3>연락할 것</h3></div>
+        <div class="row"><span class="chip red">출석</span><div class="tt"><b>이서연 · 2회 연속 미출석</b><small>국어 라이브 · 다시보기도 안 봄</small></div><button class="btn ghost sm" onclick="sendK(this,'이서연 학부모님께 출석 안내 알림톡을 보냈어요')">알림톡</button></div>
+        <div class="row"><span class="chip ind">상담</span><div class="tt"><b>김민준 학부모 · 고등 준비 문의</b><small>오늘 09:12 · "쌤이다 상담"</small></div><button class="btn ghost sm" data-go="sam">전환 보기</button></div>
+        <div class="row"><span class="chip sun">범위</span><div class="tt"><b>기말 범위표 미등록 5명</b><small>한빛중 2 · 시험 D-12 · 범위 맞춤 플랜이 아직 안 열림</small></div><button class="btn ghost sm" onclick="sendK(this,'학부모 5명에게 「범위표 사진 올려 주세요」 알림톡을 보냈어요')">범위표 요청</button></div>
+        <div class="row"><span class="chip lime">AI</span><div class="tt"><b>마이코치가 넘긴 질문 2건</b><small>김민준 「영어 발표 원고 길이」 · 오지안 「설명문 주제 바꿔도 돼요?」</small></div><button class="btn ghost sm" onclick="sendK(this,'2건 답변 창을 열었어요 — 학생 「코치에게 묻기」로 답이 가요')">답하기</button></div>
+        <div class="row"><span class="chip ind">체크</span><div class="tt"><b>개념 체크 말하기 70점 아래 4명</b><small>어제 국어 라이브 문장 · 내일 같은 문장 다시 배정</small></div><button class="btn ghost sm" onclick="sendK(this,'4명에게 내일 같은 문장을 다시 배정했어요')">다시 배정</button></div>
+        <div class="row"><span class="chip gray">사진</span><div class="tt"><b>한소율 · 필기 사진 흐림</b><small>초6 · 재촬영 요청 필요</small></div><button class="btn ghost sm" onclick="sendK(this,'한소율에게 재촬영 요청을 보냈어요')">재촬영 요청</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 첨삭 대기열 -->
+  <section data-page="q" class="hide">
+    <div class="ph"><div><h1>첨삭 대기열</h1><p>필기 · 수행 모두 여기서 · AI가 1차로 짚은 곳을 보고 코치가 고쳐서 보내요</p></div>
+      <div class="act"><div class="seg"><button class="on" onclick="qf('all')">전체</button><button onclick="qf('note')">필기</button><button onclick="qf('su')">수행</button></div></div></div>
+    <div class="q">
+      <div class="ql" id="ql"></div>
+      <div class="card" id="qw"></div>
+    </div>
+  </section>
+
+  <!-- 플래너 담기 (코치 엔진에 시키기) -->
+  <section data-page="plan" class="hide">
+    <div class="ph"><div><h1>플래너 담기</h1><p>학생 계획표는 코치 엔진이 담아요 — 학생이 시켜도, 코치·운영진이 시켜도 같은 엔진</p></div>
+      <div class="act"><select id="plStu" onchange="plRender()" style="height:40px;border:1px solid var(--line);border-radius:11px;padding:0 10px;font-weight:800"><option value="0">김민준 · 중2 한빛중</option><option value="1">오지안 · 중1 새솔중</option><option value="2">한소율 · 초6 해솔초</option></select></div></div>
+    <div class="grid split">
+      <div class="card">
+        <div class="hd"><h3 id="plTitle">이번 주 계획표</h3><span class="chip ind" id="plN"></span></div>
+        <div class="pw2" id="pw2"></div>
+        <p class="cap2" style="margin-top:10px;font-size:12px;color:var(--ink3)">초록 = 엔진이 담은 것 · 누가 시켰는지(학생 / 코치 / 운영진)는 기록에 남아요</p>
+      </div>
+      <div class="stack">
+        <div class="card">
+          <div class="hd"><h3>엔진에 시키기</h3></div>
+          <div class="cchips2"><button onclick="plCmd('기말 범위 담아줘')">기말 범위 담아줘</button><button onclick="plCmd('수행 일정 넣어줘')">수행 일정 넣어줘</button><button onclick="plCmd('한빛중 2학년 전원 기말 범위 담아줘')">한빛중 2 전원 기말 담기</button></div>
+          <div style="display:flex;gap:6px;margin-top:10px"><input id="plIn" placeholder="예) 김민준 수학 그래프 문제 2번 더 담아줘" style="flex:1;min-width:0;height:38px;border:1px solid var(--line);border-radius:10px;padding:0 10px" onkeydown="if(event.key==='Enter'){plCmd(this.value);this.value=''}"><button class="btn pri sm" onclick="var i=document.getElementById('plIn');plCmd(i.value);i.value=''">시키기</button></div>
+        </div>
+        <div class="card"><div class="hd"><h3>담기 기록</h3></div><div id="plLog"></div></div>
+      </div>
+    </div>
+  </section>
+  <!-- 수행 레이더 -->
+  <section data-page="radar" class="hide">
+    <div class="ph"><div><h1>수행 레이더</h1><p>담당 학생 학교의 평가계획·세부 공지를 감지하면 1주 역산 플랜을 만들어 배포해요</p></div></div>
+    <div class="card" style="margin-bottom:16px">
+      <div class="hd"><h3>새로 감지된 공지</h3><span class="chip lime">오늘 2건</span></div>
+      <div class="row"><div class="dday" style="background:var(--mat-s);color:var(--mat)"><div><small>D-</small>12</div></div><div class="tt"><b>한빛중 2학년 · 수학 통계 포스터 (15점)</b><small>대단원 공지 · 세부 범위 미정 · 담당 학생 14명</small></div><button class="btn ghost sm" onclick="sendK(this,'14명에게 「세부 범위 나오면 알려 줄게」 안내를 보냈어요')">대기 안내</button></div>
+      <div class="row"><div class="dday" style="background:var(--kor-s);color:var(--kor)"><div><small>D-</small>8</div></div><div class="tt"><b>새솔중 1학년 · 국어 설명문 쓰기 (20점)</b><small>세부 공지 · 12/11 제출 · 담당 학생 9명</small></div><button class="btn pri sm" onclick="sendK(this,'9명에게 역산 플랜(8일)을 배포했어요 — 학부모 알림톡 포함')">플랜 배포</button></div>
+    </div>
+    <div class="card"><div class="hd"><h3>진행 중인 수행</h3><span class="cap2" style="font-size:12px;color:var(--ink3);font-weight:700">담당 120명 중 31명</span></div>
+      <div class="tbl"><table><thead><tr><th>학교 · 과목</th><th>제출</th><th>학생</th><th>초안</th><th>첨삭</th><th>수정본</th><th></th></tr></thead><tbody>
+        <tr><td><b>한빛중 2 · 국어 논설문</b></td><td>12/9</td><td>14명</td><td>14</td><td>13</td><td>6</td><td><button class="btn ghost sm" onclick="sendK(this,'수정본 미제출 8명에게 오늘 21:00 리마인드를 예약했어요')">미제출 8 알림</button></td></tr>
+        <tr><td><b>새솔중 1 · 국어 설명문</b></td><td>12/11</td><td>9명</td><td>0</td><td>0</td><td>0</td><td><span class="chip gray">플랜 배포 전</span></td></tr>
+        <tr><td><b>한빛중 3 · 영어 발표</b></td><td>12/15</td><td>8명</td><td>5</td><td>5</td><td>2</td><td><button class="btn ghost sm" onclick="sendK(this,'발표 리허설 녹음 요청을 8명에게 보냈어요')">리허설 요청</button></td></tr>
+      </tbody></table></div>
+    </div>
+  </section>
+
+  <!-- 라이브 운영 -->
+  <section data-page="live" class="hide">
+    <div class="ph"><div><h1>라이브 운영</h1><p>송출은 쌤이, 채팅·출석·질문 고르기는 코치가 · 숨기지 않는 라이브</p></div><div class="act"><button class="btn pri" data-shell="live">방송 화면 열기</button></div></div>
+    <div class="grid g3" style="margin-bottom:16px">
+      <div class="lvbox"><span class="chip" style="background:#FF3B3B;color:#fff">● LIVE · 수 21:00</span><div class="n" id="lvN">1,050</div><small style="color:#8E92B5;font-weight:700">에린 쌤 「문장 뼈대로 읽기 ⑤」 · 중등 영어</small></div>
+      <div class="card"><small class="cap2" style="font-size:12px;color:var(--ink3);font-weight:700">내 담당 출석</small><b style="display:block;font-size:30px;font-weight:900;letter-spacing:-.05em">34<span style="font-size:15px;color:var(--ink3)">/37</span></b><small style="font-size:12px;color:var(--ink3)">신청자 기준 · 30분 안 입장 = 출석</small></div>
+      <div class="card"><small class="cap2" style="font-size:12px;color:var(--ink3);font-weight:700">이번 주 편성</small><div style="font-size:13px;line-height:1.9;margin-top:4px"><b>화</b> 국어 문해력 · <b>수</b> 영어 · <b>목</b> 수학 개념 · <b>토</b> 수학 논술</div></div>
+    </div>
+    <div class="grid g2">
+      <div class="card"><div class="hd"><h3>쌤 픽 후보 <span class="sub">학생 질문 → 쌤 화면에 올리기</span></h3></div><div id="picks"></div></div>
+      <div class="card"><div class="hd"><h3>채팅 신고 · 가리기</h3><span class="chip red" id="flagN">2</span></div><div id="flags">
+        <div class="flag"><div class="tt"><b>준* : "카톡 ○○○ 들어와"</b><small>연락처 공유 · 자동 감지</small></div><button class="btn ghost sm" onclick="flag(this,'메시지를 가리고 준*에게 경고를 보냈어요')">가리기</button><button class="btn sm" style="background:var(--kor-s);color:var(--red)" onclick="flag(this,'준* 이번 방송 채팅 제한 · 담당 코치에게 공유')">채팅 제한</button></div>
+        <div class="flag"><div class="tt"><b>서* : 같은 말 6회 반복</b><small>도배 · 자동 감지</small></div><button class="btn ghost sm" onclick="flag(this,'도배 메시지 5개를 정리했어요')">정리</button><button class="btn sm" style="background:var(--kor-s);color:var(--red)" onclick="flag(this,'서* 1분 채팅 쉬기')">1분 쉬기</button></div>
+      </div></div>
+    </div>
+  </section>
+
+  <!-- 쌤이다 전환 -->
+  <section data-page="sam" class="hide">
+    <div class="ph"><div><h1>쌤이다 전환</h1><p>아라 2.0은 중학생까지 · 고등 상품 없음 — 중3 상위·중상위권과 예비 고1은 쌤이다(1:1 과외)로 넘겨요</p></div></div>
+    <div class="card" style="margin-bottom:16px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px">
+      <div><span class="chip ind">기준 1</span><p style="font-size:13px;margin-top:6px;color:var(--ink2)">중3 2학기 · 수학·국어 필기 A 이상 3회 연속</p></div>
+      <div><span class="chip ind">기준 2</span><p style="font-size:13px;margin-top:6px;color:var(--ink2)">학부모가 고등 내신·선택과목·입시를 문의</p></div>
+      <div><span class="chip ind">기준 3</span><p style="font-size:13px;margin-top:6px;color:var(--ink2)">고1 진학 확정 (1월부터 아라 2.0 종료)</p></div>
+    </div>
+    <div class="card"><div class="tbl"><table><thead><tr><th>학생</th><th>근거</th><th>기록 이관</th><th>상태</th><th></th></tr></thead><tbody id="samT"></tbody></table></div></div>
+  </section>
+
+  <!-- 담당 학생 -->
+  <section data-page="stu" class="hide">
+    <div class="ph"><div><h1>담당 학생</h1><p>120명 · 초등 38 · 중등 82</p></div><div class="act"><div class="seg"><button class="on" onclick="stf('all')">전체</button><button onclick="stf('el')">초등</button><button onclick="stf('mid')">중등</button></div></div></div>
+    <div class="card"><div class="tbl"><table><thead><tr><th>학생</th><th>라이브 (주)</th><th>출석</th><th>필기 평균</th><th>수행</th><th></th></tr></thead><tbody id="stT"></tbody></table></div></div>
+  </section>
+  </main>
+</div>
+<nav class="tabbar">
+  <button class="on" data-go="today"><span class="ic">⌂</span>오늘</button>
+  <button data-go="q"><span class="ic">✎</span>첨삭</button>
+  <button data-go="plan"><span class="ic">▦</span>플래너</button>
+  <button data-go="radar"><span class="ic">◎</span>수행</button>
+  <button data-go="live"><span class="ic">◉</span>라이브</button>
+  <button data-go="sam"><span class="ic">↗</span>쌤이다</button>
+</nav>
+<script src="app.js"></script><script src="notes.js"></script>
+<script>
+function sendK(b,msg){if(b.disabled)return;b.disabled=true;b.textContent='✓ 완료';toast(msg)}
+/* 첨삭 대기열 */
+var Q=[
+ {id:0,k:'su',stu:'김민준',g:'중2 · 한빛중',t:'국어 논설문 · 수정본',up:'오늘 21:52',sla:'내일 08:00',warn:0,draft:1},
+ {id:1,k:'note',sub:'k',stu:'오지안',g:'중1 · 새솔중',t:'국어 문해력 ③ 필기',up:'어제 22:31',sla:'2시간',warn:1,svg:'kor'},
+ {id:2,k:'note',sub:'m',stu:'정우진',g:'중2 · 한빛중',t:'수학 개념 ② 필기',up:'어제 23:05',sla:'2시간',warn:1,svg:'mat'},
+ {id:3,k:'note',sub:'k',stu:'이서연',g:'중1 · 한빛중',t:'국어 문해력 ③ 필기',up:'오늘 07:10',sla:'내일 오전',warn:0,svg:'kor'},
+ {id:4,k:'su',stu:'박지호',g:'중3 · 새솔중',t:'영어 발표 원고',up:'오늘 08:02',sla:'내일 08:00',warn:0,draft:2},
+ {id:5,k:'note',sub:'m',stu:'한소율',g:'초6 · 해솔초',t:'분수가 보이는 수학 ③ 필기',up:'오늘 07:40',sla:'내일 오전',warn:0,svg:'mat'},
+ {id:6,k:'note',sub:'k',stu:'최하은',g:'초5 · 해솔초',t:'독서 논술 ③ 필기',up:'오늘 08:15',sla:'내일 오전',warn:0,svg:'kor'}
+];
+var DR={1:'<p><b style="color:var(--ink)">청소년 SNS 사용 시간, 정해야 한다</b></p><p>최근 조사에 따르면 청소년의 하루 평균 SNS 사용 시간은 3시간을 넘는다. 그래서 나는 청소년의 SNS 사용 시간을 제한해야 한다고 생각한다.</p><p>첫째, 수면 시간이 줄어든다. … 둘째, 공부할 때 알림이 오면 집중이 끊긴다는 연구 결과가 있다.</p><p><b style="background:var(--lime-s)">물론 스스로 조절할 권리가 있다는 의견도 있다. 하지만 실제로 조절이 어렵기 때문에 규칙이 필요하다.</b></p><p>따라서 SNS 사용 시간을 정해야 한다.</p>',
+ 2:'<p><b style="color:var(--ink)">My Dream Job (draft)</b></p><p>Hello, I am Jiho. I want to be a game developer. Because I like games very much. I made a small game in Scratch last year.</p><p>In the future, I want to make a game that helps students study.</p>'};
+var AI={su1:'반론-재반박 문단이 새로 들어왔어요(초록 표시). 「근거의 타당성」은 출처 표기가 아직 없음.',su2:'"Because I like games" 단독 문장 — 앞 문장과 합치기. 발표 시간 1분 기준 분량 부족(52단어).',kor:'① 반론→재반박 연결 표시 없음 ② 근거 종류 미표기 ③ 자기 말 요약 있음 (좋음)',mat:'① 그래프 눈금 간격 불균일 ② 함수 아님 예시 정확 ③ 자기 말 비유 있음 (좋음)'};
+var filt='all',cur=0;
+function qf(f){filt=f;renderQ()}
+function renderQ(){
+  var list=Q.filter(function(x){return filt==='all'||x.k===filt});
+  document.getElementById('ql').innerHTML=list.length?list.map(function(x){
+    var ty=x.k==='su'?['수행','background:var(--sun-s);color:#9A6200']:(x.sub==='k'?['필기','background:var(--kor-s);color:var(--kor)']:['필기','background:var(--mat-s);color:var(--mat)']);
+    return '<button class="qi'+(x.id===cur?' on':'')+'" onclick="openQ('+x.id+')"><span class="ty" style="'+ty[1]+'">'+ty[0]+'</span><span class="tt"><b>'+x.stu+' · '+x.t+'</b><small>'+x.g+' · '+x.up+' 업로드</small></span><span class="sla '+(x.warn?'warn':'ok')+'">'+(x.warn?'⏱ ':'')+x.sla+'</span></button>'}).join(''):'<div class="card done-msg"><b>대기열이 비었어요</b>이 분류는 다 끝났어요</div>';
+  var n=Q.length;['qBadge','qBadgeM','kQ'].forEach(function(id){document.getElementById(id).textContent=n});
+  renderW();
+}
+function openQ(id){cur=id;go('q');renderQ()}
+function renderW(){
+  var x=Q.filter(function(y){return y.id===cur})[0],w=document.getElementById('qw');
+  if(!x){w.innerHTML='<div class="done-msg"><b>오늘 첨삭 끝 🎉</b>남은 건 내일 아침 새로 올라온 것부터 보여 줄게요</div>';return}
+  var body=x.k==='su'?'<div class="draft2">'+DR[x.draft]+'</div>':'<div class="note">'+(x.svg==='kor'?noteKor(false):noteMat(false))+'</div>';
+  var ai=x.k==='su'?AI['su'+x.draft]:AI[x.svg];
+  w.innerHTML='<div class="hd"><div><h3>'+x.stu+' · '+x.t+'</h3><small class="cap2" style="font-size:12px;color:var(--ink3);font-weight:700">'+x.g+' · '+x.up+' 업로드 · 마감 '+x.sla+'</small></div><button class="btn ghost sm" onclick="toast(\''+x.stu+' 지난 기록: 필기 4장 · 평균 B+ · 수행 1건 진행\')">지난 기록</button></div>'+
+   '<div class="wb"><div>'+body+'</div><div>'+
+   '<div class="ai"><span>🤖</span><div><b>AI 1차로 짚은 곳</b><br>'+ai+'</div></div>'+
+   (x.k==='note'?'<div class="rsel"><label>구조<select><option>A</option><option selected>B+</option><option>B</option></select></label><label>핵심어<select><option selected>A</option><option>B+</option><option>B</option></select></label><label>예시<select><option>A</option><option selected>B+</option><option>B</option></select></label><label>자기 말<select><option selected>A</option><option>B+</option><option>B</option></select></label></div>':'<div class="rsel"><label>판정<select><option>제출 가능</option><option selected>한 번 더 수정</option></select></label><label>다음 점검<select><option>내일</option><option selected>12/7 최종</option></select></label></div>')+
+   '<div class="tpl"><button onclick="tpl(\'잘했어: \')">+ 칭찬</button><button onclick="tpl(\'고칠 점: \')">+ 고칠 점</button><button onclick="tpl(\'라이브 연결: 쌤이 말한 4칸 표를 다시 보자. \')">+ 라이브 연결</button><button onclick="tpl(\'수행 연결: 이 부분을 논설문 반론 문단에 그대로 써 봐. \')">+ 수행 연결</button></div>'+
+   '<textarea class="cm" id="cm" placeholder="학생에게 보낼 코멘트 · 학부모 알림톡에는 요약만 나가요"></textarea>'+
+   '<div style="display:flex;gap:8px;margin-top:10px"><button class="btn ghost" onclick="toast(\''+x.stu+'에게 재촬영(재업로드) 요청을 보냈어요\');done('+x.id+',1)">재요청</button><button class="btn pri" style="flex:1" onclick="sendFix('+x.id+')">첨삭 보내기</button></div>'+
+   '</div></div>';
+}
+function tpl(s){var c=document.getElementById('cm');c.value+=(c.value?'\n':'')+s;c.focus()}
+function sendFix(id){var c=document.getElementById('cm');if(!c.value.trim()){toast('코멘트를 한 줄 이상 적어 주세요');c.focus();return}
+  var x=Q.filter(function(y){return y.id===id})[0];toast(x.stu+'에게 첨삭을 보냈어요 — 학생 앱 + 학부모 알림톡 발송');done(id)}
+function done(id){Q=Q.filter(function(y){return y.id!==id});var nx=Q.filter(function(y){return filt==='all'||y.k===filt})[0];cur=nx?nx.id:-1;renderQ()}
+renderQ();
+/* 라이브 운영 */
+var P=[['도*','"주장이랑 결론이 같은 거예요?"','12명이 같은 질문'],['하*','"반론은 몇 번째 문단에 넣어요?"','수행 직결'],['윤*','"통계 자료는 어디서 찾아요?"','8명 공감']];
+function renderP(){document.getElementById('picks').innerHTML=P.map(function(p,i){return '<div class="flag"><div class="tt"><b>'+p[0]+' : '+p[1]+'</b><small>'+p[2]+'</small></div><button class="btn pri sm" onclick="pick('+i+')">쌤에게 올리기</button></div>'}).join('')||'<p class="cap2" style="font-size:13px;color:var(--ink3)">올릴 질문이 없어요</p>'}
+function pick(i){toast(P[i][0]+' 질문을 쌤 화면에 올렸어요 (📌 쌤 픽)');P.splice(i,1);renderP()}
+function flag(b,msg){var r=b.closest('.flag');r.style.opacity=.4;r.querySelectorAll('button').forEach(function(x){x.disabled=true});toast(msg);var n=document.getElementById('flagN');n.textContent=Math.max(0,+n.textContent-1)}
+renderP();
+var ln=1050;setInterval(function(){ln+=Math.round((Math.random()-.4)*8);document.getElementById('lvN').textContent=ln.toLocaleString()},1200);
+/* 쌤이다 전환 */
+var S=[['박지호','중3 · 새솔중','수학 필기 A 4회 연속 · 학부모 「고등 수학 선행」 문의','필기 12장 · 수행 3건',0],['김민준','중2 · 한빛중','학부모 「고등 준비」 상담 요청 (오늘)','필기 9장 · 수행 2건',0],['송예린','중3 · 한빛중','고1 진학 확정 · 국어 논술 A','필기 15장 · 수행 4건',1]];
+function renderS(){document.getElementById('samT').innerHTML=S.map(function(s,i){return '<tr><td><b>'+s[0]+'</b><br><small style="color:var(--ink3)">'+s[1]+'</small></td><td style="color:var(--ink2)">'+s[2]+'</td><td>'+s[3]+'</td><td>'+(s[4]?'<span class="chip lime">상담 연결됨</span>':'<span class="chip gray">후보</span>')+'</td><td>'+(s[4]?'<button class="btn ghost sm" onclick="toast(\''+s[0]+' — 쌤이다 상담부 배정 완료 · 기록 이관됨\')">진행 보기</button>':'<button class="btn pri sm" onclick="samGo('+i+')">쌤이다 상담 연결</button>')+'</td></tr>'}).join('')}
+function samGo(i){S[i][4]=1;renderS();toast(S[i][0]+' — 쌤이다 상담부로 넘겼어요 · 필기·수행 기록 함께 이관')}
+renderS();
+/* 담당 학생 */
+var ST=[['김민준','mid','중2','국어·수학','4/4','A-','논설문 D-6'],['오지안','mid','중1','국어','2/2','B+','설명문 대기'],['정우진','mid','중2','수학·영어','3/4','B','논설문 D-6'],['박지호','mid','중3','수학·국어','4/4','A','발표 D-12'],['이서연','mid','중1','국어·수학','2/4','B','논설문 D-6'],['한소율','el','초6','수학','4/4','B+','감상문 D-5'],['최하은','el','초5','국어·수학','4/4','A-','—'],['강도현','el','초2','국어','2/2','⭐⭐⭐','—']];
+var stF='all';function stf(f){stF=f;renderST()}
+function renderST(){document.getElementById('stT').innerHTML=ST.filter(function(s){return stF==='all'||s[1]===stF}).map(function(s){return '<tr><td><b>'+s[0]+'</b> <small style="color:var(--ink3)">'+s[2]+'</small></td><td>'+s[3]+'</td><td>'+s[4]+'</td><td>'+s[5]+'</td><td>'+s[6]+'</td><td><button class="btn ghost sm" onclick="toast(\''+s[0]+' 학생 카드 — 라이브 출석·필기·수행 기록 전체\')">카드</button></td></tr>'}).join('')}
+renderST();
+/* 플래너 담기 */
+var PC={live:'#FF3B3B',ck:'var(--ind)',qz:'var(--mat)',su:'var(--sun)',note:'var(--kor)',ox:'var(--ink3)'};
+var PLS=[
+ {n:'김민준',w:[[['su','논설문 초안'],['ck','개념 체크 5']],[['live','국어 라이브'],['note','필기 사진']],[['su','논설문 수정본'],['ck','개념 체크 5'],['qz','이어서 문제 4']],[['live','수학 라이브'],['note','필기 사진']],[['ck','개념 체크 5']],[],[['su','최종 점검']]],ex:0},
+ {n:'오지안',w:[[['ck','개념 체크 5']],[['live','국어 라이브']],[['note','필기 사진']],[['ck','개념 체크 5']],[],[],[]],ex:0},
+ {n:'한소율',w:[[],[['live','분수 라이브 17:00']],[['note','공책 사진']],[['ck','말하기 3문장']],[['su','독서 감상문 초안']],[],[]],ex:0}];
+var plLog=[['12/3 08:10','김민준 (학생)','「오늘 뭐 해야 돼?」 → 오늘 할 일 3개 안내'],['12/2 22:40','엔진 자동','오지안 · 개념 체크 70점 아래 1문장 → 목요일 재배정']];
+function plRender(){var p=PLS[+document.getElementById('plStu').value],tot=0;
+  document.getElementById('plTitle').textContent=p.n+' · 이번 주 계획표';
+  document.getElementById('pw2').innerHTML=['월','화','수','목','금','토','일'].map(function(d,i){return '<div class="d"><span>'+d+'</span>'+p.w[i].map(function(b){tot++;return '<div class="b'+(b[2]?' by':'')+(b[3]?' nw':'')+'" style="border-left-color:'+PC[b[0]]+'">'+b[1]+(b[2]?'<small>'+b[2]+'</small>':'')+'</div>'}).join('')+'</div>'}).join('');
+  p.w.forEach(function(a){a.forEach(function(b){b[3]=0})});
+  document.getElementById('plN').textContent='할 일 '+tot+'개';
+  document.getElementById('plLog').innerHTML=plLog.map(function(l){return '<div class="row"><span class="chip gray">'+l[0]+'</span><div class="tt"><b style="white-space:normal">'+l[2]+'</b><small>'+l[1]+'</small></div></div>'}).join('');}
+function plFill(p,who){if(p.ex)return false;p.ex=1;var add=[[2,'qz','기말 수학 · 그래프 4'],[3,'ck','기말 국어 핵심 5'],[4,'ck','기말 영어 문장 5'],[5,'ox','오답 정리'],[6,'qz','수학 그래프 2회차']];add.forEach(function(a){p.w[a[0]].push([a[1],a[2],who+' 담음',1])});return true}
+function plCmd(q){q=(q||'').trim();if(!q)return;var idx=+document.getElementById('plStu').value,p=PLS[idx],t=new Date(),tm='12/3 '+String(t.getHours()).padStart(2,'0')+':'+String(t.getMinutes()).padStart(2,'0');
+  if(/전원/.test(q)){var n=0;PLS.forEach(function(x,i){if(i<2&&plFill(x,'코치'))n++});plLog.unshift([tm,'김튜터 코치',q+' → '+(n?n+'명 계획표에 담음 (14명 중 시연 '+n+'명) · 학생·학부모 알림':'이미 모두 담겨 있음')]);toast(n?'한빛중 2학년 기말 범위를 계획표에 담았어요 — 학생·학부모에게 알림':'이미 담겨 있어요');plRender();return}
+  if(/기말|범위|담아/.test(q)){var ok=plFill(p,'코치');plLog.unshift([tm,'김튜터 코치',p.n+' · '+q+(ok?' → 5개 담음 (약한 단원 먼저)':' → 이미 담겨 있음')]);toast(ok?p.n+' 계획표에 기말 할 일 5개를 담았어요':'이미 담겨 있어요');plRender();return}
+  if(/수행/.test(q)){p.w[5].push(['su','수행 · 다음 단계','코치 담음',1]);plLog.unshift([tm,'김튜터 코치',p.n+' · 수행 다음 단계를 토요일에 담음']);toast(p.n+' 수행 일정을 넣었어요');plRender();return}
+  plLog.unshift([tm,'김튜터 코치',q+' → 해석 못 함 · 운영진 검토로 넘김']);toast('엔진이 해석하지 못했어요 — 운영진 검토로 넘겼어요');plRender()}
+plRender();
+window.addEventListener('message',function(e){if(e.data&&e.data.page)go(e.data.page)});
+</script>
+</body></html>

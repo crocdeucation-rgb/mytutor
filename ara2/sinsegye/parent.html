@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>아라 2.0 — 학부모</title>
+<link rel="stylesheet" href="app.css">
+<style>
+.wrap{max-width:1120px;margin:0 auto;padding:26px 28px 60px;display:grid;grid-template-columns:380px minmax(0,1fr);gap:20px;align-items:start}
+.kt{border-radius:22px;overflow:hidden;background:#BACEE0;border:1px solid #A9BED2;position:sticky;top:20px}
+.kt .hd{background:#A9BED2;padding:12px 16px;font-size:14px;font-weight:800;display:flex;align-items:center;gap:8px}
+.kt .hd .mk{width:28px;height:28px;border-radius:9px;background:var(--ind);color:var(--lime);display:grid;place-items:center;font-size:10px;font-weight:900}
+.kt .body{padding:14px 12px 18px;display:flex;flex-direction:column;gap:12px;max-height:calc(100vh - 120px);overflow:auto}
+.kt .day{align-self:center;font-size:11px;background:rgba(0,0,0,.12);color:#fff;padding:3px 10px;border-radius:99px}
+.kt .body>*{flex:none}
+.bub{background:#fff;border-radius:4px 16px 16px 16px;overflow:hidden;width:92%;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.bub .tl{background:#FEE500;padding:9px 12px;font-size:12px;font-weight:800;color:#3C1E1E}
+.bub .tx{padding:12px;font-size:13px;line-height:1.6;color:#222}
+.bub .tx b{font-weight:800}
+.bub .bt{border-top:1px solid #eee}
+.bub .bt button{display:block;width:100%;height:40px;font-size:13px;font-weight:700;color:#333;border-top:1px solid #f2f2f2}
+.bub .bt button:first-child{border-top:0}
+.bub .bt button:hover{background:#fafafa}
+.tm{font-size:10.5px;color:#4E5968;margin-left:4px}
+.rep h2{font-size:22px;font-weight:800;letter-spacing:-.04em}
+.kpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+.kpi div{border-radius:14px;background:var(--line2);padding:14px}
+.kpi b{display:block;font-size:24px;font-weight:900;letter-spacing:-.04em}
+.kpi small{font-size:12px;color:var(--ink3);font-weight:700}
+.tl2{position:relative;padding-left:20px;margin-top:6px}
+.tl2:before{content:"";position:absolute;left:6px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tl2 .it{position:relative;padding:8px 0}
+.tl2 .it:before{content:"";position:absolute;left:-19px;top:13px;width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid var(--ind)}
+.tl2 .it.g:before{border-color:var(--mat)}.tl2 .it.s:before{border-color:var(--sun)}
+.tl2 b{font-size:13.5px;display:block}.tl2 small{font-size:12px;color:var(--ink3)}
+@media (max-width:760px){.wrap{grid-template-columns:1fr;padding:14px}.kt{position:static}.kt .body{max-height:none}.kpi{grid-template-columns:repeat(3,minmax(0,1fr))}.kpi b{font-size:20px}}
+</style></head>
+<body>
+<div class="wrap">
+  <div class="kt">
+    <div class="hd"><div class="mk">아라</div>아라 2.0 · 알림톡</div>
+    <div class="body">
+      <span class="day">12월 2일 화요일</span>
+      <div class="bub"><div class="tl">출석 알림</div><div class="tx"><b>민준</b>이가 21:00 국어 라이브 「긴 글 해부학 ③」에 들어왔어요.<br>오늘 퀴즈 정답 1/1 · 방송 끝나면 필기 사진을 올려요.</div></div>
+      <span class="tm">오후 9:00</span>
+      <div class="bub"><div class="tl">수행평가 첨삭</div><div class="tx"><b>국어 · 논설문 쓰기 (D-7)</b> 초안 첨삭이 끝났어요.<br>코멘트 3개 · 보완할 기준: <b>반론 고려</b><br>수정본은 12/3(수) 22:00까지예요.</div><div class="bt"><button onclick="openM('mSu')">첨삭 내용 보기</button></div></div>
+      <span class="tm">오후 9:48</span>
+      <span class="day">12월 3일 수요일</span>
+      <div class="bub"><div class="tl">필기 첨삭 도착</div><div class="tx">어제 국어 라이브 필기에 코치가 빨간 펜을 달았어요.<br>점수 <b>A-</b> (지난번 B+) · 코멘트 3개</div><div class="bt"><button onclick="openM('mNote')">필기 첨삭 보기</button><button onclick="toast('김튜터 코치에게 상담 요청을 보냈어요 — 오늘 저녁 연락드려요')">코치와 상담하기</button></div></div>
+      <span class="tm">오전 8:41</span>
+      <div class="bub"><div class="tl">수행 일정 감지</div><div class="tx">한빛중 2학년 <b>수학 · 통계 포스터</b> 대단원 공지가 떴어요.<br>세부 범위가 나오면 바로 1주 역산 플랜을 만들어 드려요.</div></div>
+      <span class="tm">오전 10:12</span>
+      <div class="bub"><div class="tl">시험 범위 맞춤 학습</div><div class="tx">2학기 기말 <b>D-12</b> · 범위표를 올려 주시면 남은 날짜에 맞춘 매일 분량을 만들어 드려요.<br>민준이가 올렸다면 따로 안 하셔도 돼요.</div><div class="bt"><button onclick="toast('범위표 사진 올리기 — 민준이 화면에도 같이 반영돼요')">범위표 사진 올리기</button></div></div>
+      <span class="tm">오전 11:30</span>
+      <div class="bub"><div class="tl">개념 체크 완료</div><div class="tx">어제 라이브 개념 <b>5문장 체크</b> 완료<br>한 번에 맞힘 4개 · 말하기 평균 <b>88점</b><br>이어서 문제 3/4 · 틀린 1개는 오답으로 모였어요.</div></div>
+      <span class="tm">오후 5:12</span>
+    </div>
+  </div>
+
+  <div class="stack rep">
+    <div class="card">
+      <div class="hd"><div><h2>민준이 이번 주</h2><p style="font-size:13px;color:var(--ink3);margin-top:2px">12/1 – 12/7 · 중2 · 주 2회 (국어 문해력 · 수학 개념) · 코치 김튜터</p></div><button class="btn ghost sm" onclick="toast('지난주 리포트 (11/24 – 11/30) — 출석 2/2 · 필기 평균 B+')">지난주</button></div>
+      <div class="kpi"><div><b>1<span style="font-size:15px;color:var(--ink3)">/2</span></b><small>라이브 출석 (목 예정)</small></div><div><b style="color:var(--mat)">A-</b><small>필기 점수 · 지난번 B+</small></div><div><b style="color:var(--sun)">1건</b><small>수행 진행 중 · D-6</small></div></div>
+    </div>
+    <div class="card">
+      <div class="hd"><h3>이번 주 흐름</h3></div>
+      <div class="tl2">
+        <div class="it g"><b>화 21:00 · 국어 라이브 출석</b><small>윤슬 쌤 「긴 글 해부학 ③」 · 동시 시청 1,310명 · 퀴즈 정답</small></div>
+        <div class="it s"><b>화 21:48 · 논설문 초안 첨삭 완료</b><small>보완: 반론 고려 · 근거의 타당성</small></div>
+        <div class="it g"><b>수 08:40 · 필기 첨삭 도착 (A-)</b><small>"반론→재반박 연결 화살표" 지적 — 논설문에 그대로 쓰도록 연결</small></div>
+        <div class="it"><b>수 22:00 · 논설문 수정본 마감</b><small>아직 안 올렸어요 · 21:00에 한 번 더 알려 드려요</small></div>
+        <div class="it"><b>목 21:00 · 수학 라이브</b><small>도윤 쌤 「함수의 눈 ③」</small></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="hd"><h3>코치 한마디</h3><span class="chip ind">김튜터 코치</span></div>
+      <p style="font-size:14px;line-height:1.7;color:var(--ink2)">라이브에서 배운 "반론-재반박" 구조가 필기에 잘 정리돼 있어요. 이번 논설문은 이 구조 하나만 넣으면 채점 기준 5개를 다 채워요. 오늘 밤 수정본 올리면 내일 아침에 최종 점검해 드릴게요.</p>
+      <div style="display:flex;gap:8px;margin-top:14px"><button class="btn soft" onclick="toast('상담 요청을 보냈어요 — 코치가 오늘 저녁 연락드려요')">코치와 상담 예약</button><button class="btn ghost" onclick="openM('mSam')">고등 준비 상담</button></div>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="mSu"><div class="box"><button class="x">✕</button>
+  <h3 style="font-size:18px;font-weight:800">논설문 초안 첨삭</h3><p class="cap2" style="font-size:12px;color:var(--ink3);margin:4px 0 12px">김튜터 코치 · 12/2 21:48</p>
+  <div class="row"><span class="chip red">1</span><div class="tt"><b>경험은 근거가 약해요</b><small>내 이야기 대신 통계·조사 결과로</small></div></div>
+  <div class="row"><span class="chip red">2</span><div class="tt"><b>근거마다 뒷받침 한 줄</b><small>채점 기준 「근거의 타당성」</small></div></div>
+  <div class="row"><span class="chip red">3</span><div class="tt"><b>반론-재반박 문단이 없어요</b><small>채점 기준 「반론 고려」 — 화요일 라이브 내용</small></div></div>
+</div></div>
+<div class="modal" id="mNote"><div class="box" style="width:min(520px,100%)"><button class="x">✕</button>
+  <h3 style="font-size:18px;font-weight:800;margin-bottom:12px">국어 문해력 ③ 필기 · A-</h3>
+  <div class="note" id="pNote"></div>
+  <p style="font-size:13px;color:var(--ink2);margin-top:10px">① 반론→재반박 연결 화살표 ② 근거 종류 표시 ③ 자기 말 요약 칭찬</p>
+</div></div>
+<div class="modal" id="mSam"><div class="box"><button class="x">✕</button>
+  <h3 style="font-size:18px;font-weight:800">고등 준비는 쌤이다에서</h3>
+  <p style="font-size:14px;color:var(--ink2);line-height:1.7;margin:10px 0 14px">아라 2.0은 중학생까지예요. 고등 내신·선택과목·입시는 같은 회사의 1:1 과외 <b>쌤이다</b>가 맡아요. 지금까지의 필기·수행 기록은 그대로 넘겨 드려요.</p>
+  <button class="btn pri full" onclick="closeM('mSam');toast('쌤이다 상담 신청 완료 — 상담 선생님이 연락드려요')">쌤이다 상담 신청</button>
+</div></div>
+<script src="app.js"></script><script src="notes.js"></script>
+<script>document.getElementById('pNote').innerHTML=noteKor(true);</script>
+</body></html>

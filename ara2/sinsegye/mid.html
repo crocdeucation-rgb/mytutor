@@ -1,0 +1,846 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>아라 2.0 — 중등 학생</title>
+<link rel="stylesheet" href="app.css">
+<style>
+.hero{border-radius:20px;padding:22px 24px;background:linear-gradient(135deg,#3A3D8F 0%,#4B48B5 60%,#5B57C9 100%);color:#fff;position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center}
+.hero:after{content:"";position:absolute;right:-60px;top:-80px;width:240px;height:240px;border-radius:50%;background:rgba(255,255,255,.07)}
+.hero .when{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:800;opacity:.92}
+.hero h2{font-size:23px;font-weight:800;letter-spacing:-.04em;margin:8px 0 4px;line-height:1.3}
+.hero p{font-size:13px;opacity:.75}
+.hero .tch{display:flex;align-items:center;gap:10px;margin-top:14px}
+.hero .tch .av{width:34px;height:34px;background:#fff;color:var(--kor);font-size:12px}
+.hero .tch b{font-size:13.5px}.hero .tch small{display:block;font-size:11px;opacity:.7}
+.hero .cnt{text-align:center;z-index:1}
+.hero .cnt .big{font-size:40px;font-weight:900;letter-spacing:-.05em;line-height:1}
+.hero .cnt small{font-size:11.5px;opacity:.75;font-weight:700}
+.hero .cnt .btn{margin-top:12px}
+.wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.wk .d{border-radius:14px;border:1px solid var(--line);background:#fff;padding:10px 8px;min-height:112px;display:flex;flex-direction:column;gap:6px}
+.wk .d .dn{font-size:11.5px;font-weight:800;color:var(--ink3);display:flex;justify-content:space-between}
+.wk .d.today{border-color:var(--ind);box-shadow:0 0 0 3px var(--ind-l)}
+.wk .d.today .dn{color:var(--ind)}
+.wk .slot{border-radius:9px;padding:7px 8px;font-size:11.5px;font-weight:800;line-height:1.35}
+.wk .slot small{display:block;font-weight:700;opacity:.75;font-size:10.5px}
+.wk .slot.k{background:var(--kor-s);color:#B3262B}.wk .slot.mm{background:var(--mat-s);color:#11733F}.wk .slot.task{background:var(--line2);color:var(--ink2)}
+.wk .slot.su{background:var(--sun-s);color:#8A5700}
+.coach{display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:14px;background:var(--ind-s)}
+.coach .av{background:var(--ind);color:#fff}
+.coach b{font-size:13.5px}.coach p{font-size:13px;color:var(--ink2);margin-top:2px;line-height:1.5}
+/* 수행 */
+.draft{border:1px solid var(--line);border-radius:14px;padding:18px 20px;background:#fff;font-size:14px;line-height:1.95;color:var(--ink2)}
+.draft mark{background:none;border-bottom:2.5px solid #F2A1A1;color:var(--ink);padding:0 1px;cursor:pointer}
+.draft mark.on{background:#FDECEC}
+.draft mark sup{font-size:10px;font-weight:900;color:#fff;background:var(--red);border-radius:6px;padding:0 4px;margin-left:2px}
+.cmt{display:flex;gap:10px;padding:12px;border-radius:12px;border:1px solid var(--line);background:#fff;cursor:pointer;transition:.15s}
+.cmt.on{border-color:var(--red);background:#FFF8F8}
+.cmt .n{width:22px;height:22px;border-radius:7px;background:var(--red);color:#fff;font-size:11.5px;font-weight:900;display:grid;place-items:center;flex:none}
+.cmt b{font-size:13px;display:block}.cmt p{font-size:12.5px;color:var(--ink2);margin-top:2px}
+/* 필기 */
+.rub{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.rub .it{border-radius:12px;background:var(--line2);padding:10px 8px;text-align:center}
+.rub .it b{display:block;font-size:20px;font-weight:900;letter-spacing:-.04em}
+.rub .it small{font-size:11px;color:var(--ink3);font-weight:700}
+.thumbs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.thumbs button{border-radius:12px;border:1px solid var(--line);background:#fff;padding:8px;text-align:left;transition:.15s}
+.thumbs button.on{border-color:var(--ind);box-shadow:0 0 0 3px var(--ind-l)}
+.thumbs .pv{height:74px;border-radius:8px;background:repeating-linear-gradient(#FFFEF7 0 12px,#E6EDF8 12px 13px);margin-bottom:6px;position:relative}
+.thumbs .pv i{position:absolute;right:6px;bottom:6px;font-style:normal;font-size:10px;font-weight:900;padding:2px 6px;border-radius:6px;background:var(--red);color:#fff}
+.thumbs .pv i.w{background:var(--sun);color:#fff}
+.thumbs b{font-size:12px;display:block}.thumbs small{font-size:11px;color:var(--ink3)}
+.drop{border:2px dashed var(--ind-l);border-radius:14px;padding:18px;text-align:center;background:var(--ind-s);cursor:pointer;transition:.15s;display:block}
+.drop:hover{border-color:var(--ind)}
+.drop b{display:block;font-size:14px;color:var(--ind)}.drop small{font-size:12px;color:var(--ink3)}
+.drop img{max-width:100%;max-height:180px;border-radius:10px;margin-top:10px}
+/* 쌤 채널 */
+.tc{border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#fff;box-shadow:var(--sh);display:flex;flex-direction:column}
+.tc .cv{height:94px;position:relative;padding:14px 16px;color:#fff;display:flex;align-items:flex-end}
+.tc .cv .av{position:absolute;left:16px;bottom:-22px;width:54px;height:54px;border:3px solid #fff;font-size:17px;background:#fff}
+.tc .cv .fl{position:absolute;right:14px;top:12px;font-size:11px;font-weight:800;background:rgba(0,0,0,.22);padding:3px 8px;border-radius:99px}
+.tc .bd{padding:30px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.tc .bd b{font-size:16px;font-weight:800}.tc .bd .tag{font-size:12px;color:var(--ink3)}
+.tc .bd .ser{font-size:13px;font-weight:700;color:var(--ink);background:var(--line2);border-radius:10px;padding:9px 11px;line-height:1.45}
+.tc .bd .ser small{display:block;font-weight:600;color:var(--ink3);font-size:11.5px}
+.tc .bd .meta{display:flex;gap:6px;flex-wrap:wrap}
+.tc .ft{padding:0 16px 16px;display:flex;gap:8px}
+.tc .ft .btn{flex:1}
+.cap2{font-size:12px;color:var(--ink3);font-weight:700}
+.ep{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:5px}
+.ep .d{border-radius:11px;background:var(--line2);padding:6px 5px;min-height:150px;display:flex;flex-direction:column;gap:4px}
+.ep .d .h{font-size:10.5px;font-weight:900;color:var(--ink3);text-align:center;line-height:1.25}
+.ep .d .h b{display:block;font-size:12.5px;color:var(--ink2)}
+.ep .d.t{background:var(--ind-s);box-shadow:inset 0 0 0 2px var(--ind)}.ep .d.t .h b{color:var(--ind)}
+.ep .d.z{background:var(--sun-s)}.ep .d.x{background:var(--ind-d)}.ep .d.x .h,.ep .d.x .h b{color:#fff}
+.ep .i{display:block;width:100%;text-align:left;border-radius:7px;background:#fff;border-left:3px solid var(--c);padding:4px 5px;font-size:10px;font-weight:800;line-height:1.3;color:var(--ink)}
+.ep .i small{display:block;font-weight:700;color:var(--ink3);font-size:9.5px}
+.ep .i.dn{opacity:.45;text-decoration:line-through}
+.ep .i.nw{animation:nw 1.6s ease}
+.ep .em{font-size:10px;color:var(--ink3);text-align:center;margin-top:8px}
+.aqr{display:grid;grid-template-columns:52px minmax(0,1fr) 70px 54px;gap:8px;align-items:center;padding:9px 0;border-top:1px solid var(--line2);font-size:13px}
+.aqr:first-child{border-top:0}
+.aqr b{font-weight:800}.aqr small{display:block;font-size:11.5px;color:var(--ink3)}
+.aqr .pc{font-weight:900;text-align:right}.aqr .cn{font-weight:900;color:var(--ind);text-align:right}
+.exh #exKpi div b{display:block;font-size:24px;font-weight:900;color:#fff;line-height:1.1}.exh #exKpi div small{font-size:11px;opacity:.7;font-weight:700}
+@media (max-width:760px){.ep{grid-template-columns:repeat(13,92px);overflow-x:auto;padding-bottom:6px}.exh #exKpi{grid-column:1/-1;justify-content:space-around}.aqr{grid-template-columns:44px minmax(0,1fr) 54px 46px}}
+/* 주간 계획표 */
+.pw{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.pd{border-radius:14px;background:var(--line2);padding:8px;min-height:190px;display:flex;flex-direction:column;gap:6px}
+.pd .dh{display:flex;justify-content:space-between;font-size:11.5px;font-weight:800;color:var(--ink3);padding:2px 2px 4px}
+.pd.today{background:var(--ind-s);box-shadow:inset 0 0 0 2px var(--ind)}
+.pd.today .dh{color:var(--ind)}
+.blk{display:block;width:100%;text-align:left;border-radius:10px;background:#fff;border:1px solid var(--line);border-left:4px solid var(--c,var(--ind));padding:7px 8px;font-size:11.5px;font-weight:800;line-height:1.35;color:var(--ink);transition:.15s;position:relative}
+.blk:hover{border-color:var(--c,var(--ind));transform:translateY(-1px)}
+.blk small{display:block;font-weight:700;color:var(--ink3);font-size:10.5px;margin-top:1px}
+.blk.dn{opacity:.5;padding-right:20px}.blk.dn b{text-decoration:line-through}
+.blk.dn:after{content:"✓";position:absolute;right:7px;top:6px;color:var(--mat);font-weight:900}
+.blk.nw{animation:nw 1.6s ease}
+@keyframes nw{0%{box-shadow:0 0 0 3px var(--lime);transform:scale(1.05)}100%{box-shadow:none;transform:none}}
+.blk .by{display:inline-block;font-size:9.5px;font-weight:900;color:#5E7C10;background:var(--lime-s);border-radius:5px;padding:0 4px;margin-left:3px;vertical-align:1px}
+.lg{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px;font-size:11.5px;font-weight:700;color:var(--ink3)}
+.lg i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+/* 월 일정 */
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.cal .wd{font-size:11px;font-weight:800;color:var(--ink3);text-align:center;padding-bottom:2px}
+.cal .c{min-height:58px;border-radius:9px;background:var(--line2);padding:4px 5px;font-size:11px;font-weight:800;color:var(--ink2);display:flex;flex-direction:column;gap:2px;overflow:hidden}
+.cal .c.o{background:transparent}
+.cal .c.t{background:var(--ind);color:#fff}
+.cal .c.ex{background:var(--ind-s)}
+.cal .c .ev{font-size:9.5px;font-weight:800;border-radius:4px;padding:1px 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cal .c .ev.k{background:var(--kor);color:#fff}.cal .c .ev.m{background:var(--mat);color:#fff}.cal .c .ev.e{background:var(--eng);color:#fff}.cal .c .ev.x{background:var(--ind-d);color:#fff}
+.cal .c .lv{width:6px;height:6px;border-radius:50%;background:#FF3B3B;margin-top:auto}
+.trk .row .tt b{white-space:normal}
+.prg{display:flex;gap:3px;margin-top:5px}.prg i{flex:1;height:5px;border-radius:3px;background:var(--line)}.prg i.d{background:var(--ind)}
+.cbox{background:linear-gradient(160deg,#fff 0%,var(--ind-s) 100%)}
+.cmsg{font-size:13.5px;line-height:1.6;background:#fff;border:1px solid var(--line);border-radius:4px 14px 14px 14px;padding:11px 13px}
+.cchips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.cchips button{height:30px;padding:0 11px;border-radius:99px;background:#fff;border:1px solid var(--ind-l);color:var(--ind);font-size:12px;font-weight:800}
+.cchips button:hover{background:var(--ind);color:#fff}
+.cin{display:flex;gap:6px;margin-top:10px}.cin input{flex:1;min-width:0;height:36px;border:1px solid var(--line);border-radius:10px;padding:0 10px;background:#fff}
+.nl .cd{font-size:28px;font-weight:900;letter-spacing:-.04em;color:var(--ind);line-height:1}
+@media (max-width:760px){.pw{grid-template-columns:repeat(7,150px);overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}.pd{scroll-snap-align:start}.cal .c{min-height:44px;padding:3px}.cal .c .ev{font-size:8.5px;padding:0 2px}}
+/* 개념 체크 (말해보카식) */
+.ck{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:16px;align-items:start}
+.ckc{background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--sh);padding:26px 28px;position:relative;overflow:hidden}
+.ckc .pg{display:flex;gap:6px;margin-bottom:18px}
+.ckc .pg i{flex:1;height:6px;border-radius:9px;background:var(--line2)}
+.ckc .pg i.d{background:var(--ind)}.ckc .pg i.c{background:var(--lime)}
+.ckc .src{font-size:12.5px;font-weight:800;color:var(--ink3);display:flex;gap:6px;align-items:center}
+.ckc .sen{font-size:25px;font-weight:800;letter-spacing:-.04em;line-height:1.6;margin:14px 0 8px;color:var(--ink)}
+.ckc .sen input{width:150px;height:44px;border:0;border-bottom:3px solid var(--ind);background:var(--ind-s);border-radius:8px 8px 0 0;font-size:23px;font-weight:800;text-align:center;color:var(--ind);outline:none;margin:0 4px}
+.ckc .sen input.ok{border-color:var(--mat);background:var(--mat-s);color:var(--mat)}
+.ckc .sen input.no{border-color:var(--red);background:var(--kor-s);color:var(--red);animation:sh .3s}
+@keyframes sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.ckc .hint{font-size:13px;color:var(--ink3);min-height:20px}
+.ckc .hint b{color:var(--red)}
+.ckc .acts{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap}
+.say{display:none;margin-top:18px;border-radius:16px;background:var(--ind-s);padding:16px 18px}
+.say.on{display:block}
+.say .row1{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.say .lbl{font-size:12.5px;font-weight:800;color:var(--ind)}
+.mic{width:58px;height:58px;border-radius:50%;background:var(--ind);color:#fff;font-size:22px;display:grid;place-items:center;box-shadow:0 8px 20px -8px rgba(58,61,143,.7);flex:none}
+.mic.rec{background:var(--red);animation:pulse 1.2s infinite}
+.wv{display:flex;align-items:center;gap:3px;height:34px;flex:1;min-width:120px}
+.wv i{flex:1;max-width:5px;border-radius:3px;background:var(--ind-l);height:20%;transition:height .12s}
+.mic.rec~.wv i{background:var(--red)}
+.score{display:none;margin-top:14px;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center}
+.score.on{display:grid}
+.score .n{font-size:44px;font-weight:900;letter-spacing:-.05em;color:var(--ind);line-height:1}
+.score .n small{font-size:14px;color:var(--ink3);font-weight:800}
+.score .bars div{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:var(--ink2);margin:3px 0}
+.score .bars div span{width:46px}
+.score .bars .bar{flex:1;height:7px}
+.score .demo{grid-column:1/-1;font-size:11.5px;color:var(--ink3)}
+.done5{text-align:center;padding:10px 0}
+.done5 .big{font-size:52px;font-weight:900;letter-spacing:-.05em;color:var(--ind)}
+.qz{border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-top:10px;background:#fff}
+.qz .q{font-size:15px;font-weight:800;line-height:1.55}
+.qz .q small{display:block;font-size:12px;color:var(--ink3);font-weight:700;margin-bottom:4px}
+.qz .ops{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.qz .ops button{border:1px solid var(--line);border-radius:11px;padding:10px 12px;text-align:left;font-size:13.5px;font-weight:700;background:#fff}
+.qz .ops button:hover{border-color:var(--ind)}
+.qz .ops button.ok{border-color:var(--mat);background:var(--mat-s);color:#11733F}
+.qz .ops button.no{border-color:var(--red);background:var(--kor-s);color:var(--red)}
+.qz .why{display:none;margin-top:10px;gap:8px}
+.qz .why.on{display:flex}
+.qz .why input{flex:1;height:38px;border:1px solid var(--line);border-radius:10px;padding:0 10px}
+.qz .exp{display:none;margin-top:10px;font-size:13px;color:var(--ink2);background:var(--line2);border-radius:10px;padding:10px 12px;line-height:1.55}
+.qz .exp.on{display:block}
+/* 시험 범위 */
+.exh{border-radius:20px;padding:20px 24px;background:linear-gradient(135deg,#20233F,#3A3D8F);color:#fff;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:20px;align-items:center}
+.exh .dd{font-size:46px;font-weight:900;letter-spacing:-.05em;color:var(--lime);line-height:1}
+.exh .dd small{display:block;font-size:12px;color:rgba(255,255,255,.7);font-weight:800;letter-spacing:0;margin-bottom:4px}
+.exh b{font-size:19px;font-weight:800;display:block}.exh p{font-size:13px;opacity:.75}
+.rng .row .sj{width:52px;text-align:center}
+.parse{display:none;align-items:center;gap:10px;padding:14px;border-radius:12px;background:var(--ind-s);color:var(--ind);font-size:13px;font-weight:800;margin-top:12px}
+.parse.on{display:flex}
+.spin{width:18px;height:18px;border-radius:50%;border:3px solid var(--ind-l);border-top-color:var(--ind);animation:sp 0.8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.su3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.su3 button{border-radius:14px;border:1px solid var(--line);background:#fff;padding:14px;text-align:left;transition:.15s}
+.su3 button:hover{border-color:var(--ind)}
+.su3 button .no{width:26px;height:26px;border-radius:8px;background:var(--ind);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:900;margin-bottom:8px}
+.su3 button.dn .no{background:var(--mat)}
+.su3 button b{display:block;font-size:14px}.su3 button small{display:block;font-size:12px;color:var(--ink3);margin-top:2px}
+.dline{display:flex;gap:4px;margin-top:6px}
+.dline div{flex:1;border-radius:8px;padding:8px 4px;text-align:center;font-size:10.5px;font-weight:800;background:var(--line2);color:var(--ink3);line-height:1.3}
+.dline div b{display:block;font-size:12.5px;color:var(--ink2)}
+.dline div.t{background:var(--ind);color:#fff}.dline div.t b{color:#fff}
+.dline div.x{background:var(--sun-s);color:#8A5700}.dline div.x b{color:#8A5700}
+.ghost-empty{border:2px dashed var(--line);border-radius:14px;padding:22px;text-align:center;color:var(--ink3);font-size:13px}
+@media (max-width:760px){.ck{grid-template-columns:1fr}.ckc{padding:20px}.ckc .sen{font-size:20px}.ckc .sen input{width:110px;font-size:19px}.qz .ops{grid-template-columns:1fr}.exh{grid-template-columns:auto minmax(0,1fr)}.exh .btn{grid-column:1/-1}.su3{grid-template-columns:1fr}.dline{overflow-x:auto}.dline div{min-width:44px}.tabbar button{font-size:10px}}
+/* 마이코치 */
+.mcFab{position:fixed;right:24px;bottom:24px;z-index:85;display:flex;align-items:center;gap:8px;height:52px;padding:0 18px 0 8px;border-radius:99px;background:var(--ind);color:#fff;font-size:14px;font-weight:800;box-shadow:0 14px 30px -10px rgba(58,61,143,.75)}
+.mcFab span{width:36px;height:36px;border-radius:50%;background:var(--lime);color:var(--ind-d);display:grid;place-items:center;font-size:12px;font-weight:900}
+.mc{position:fixed;top:0;right:0;bottom:0;width:420px;max-width:100vw;background:#fff;border-left:1px solid var(--line);box-shadow:-20px 0 50px -20px rgba(20,23,50,.35);z-index:95;display:flex;flex-direction:column;transform:translateX(105%);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.mc.on{transform:none}
+.mcH{display:flex;align-items:center;gap:10px;padding:16px;border-bottom:1px solid var(--line)}
+.mcH b{display:block;font-size:15px}.mcH small{display:block;font-size:11.5px;color:var(--ink3)}
+.mcH .x{margin-left:auto;width:34px;height:34px;border-radius:10px;background:var(--line2);font-weight:800;color:var(--ink2)}
+.mcB{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;background:var(--bg)}
+.mm{max-width:88%;font-size:13.5px;line-height:1.6;padding:11px 13px;border-radius:14px;animation:mi .2s}
+@keyframes mi{from{opacity:0;transform:translateY(6px)}}
+.mm.ai{background:#fff;border:1px solid var(--line);border-top-left-radius:4px;align-self:flex-start}
+.mm.me{background:var(--ind);color:#fff;border-top-right-radius:4px;align-self:flex-end}
+.mm b{font-weight:800}
+.mm .lst{margin-top:8px;display:flex;flex-direction:column;gap:6px}
+.mm .it{display:flex;align-items:center;gap:8px;border-radius:10px;background:var(--line2);padding:8px 10px;font-size:12.5px}
+.mm .it .tt{flex:1;min-width:0}.mm .it .tt small{display:block;color:var(--ink3);font-size:11.5px}
+.mm .it .btn{height:28px;padding:0 10px;font-size:12px}
+.mm .src{margin-top:8px;font-size:11px;color:var(--ink3)}
+.mm .acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.mcChips{display:flex;gap:6px;padding:10px 12px 0;overflow-x:auto;background:#fff;border-top:1px solid var(--line)}
+.mcChips button{flex:none;height:30px;padding:0 11px;border-radius:99px;background:var(--ind-s);color:var(--ind);font-size:12px;font-weight:800}
+.mcI{display:flex;gap:8px;padding:10px 12px 14px;background:#fff}
+.mcI input{flex:1;min-width:0;height:42px;border:1px solid var(--line);border-radius:11px;padding:0 12px}
+.typing i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--ink3);margin:0 2px;animation:tp 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes tp{50%{opacity:.2}}
+@media (max-width:760px){.mcFab{bottom:80px;right:14px;height:46px;padding:0 14px 0 6px}.mcFab span{width:32px;height:32px}.mc{width:100vw}}
+@media (max-width:760px){
+  .hero{grid-template-columns:1fr;padding:20px}
+  .hero .cnt{display:flex;align-items:center;gap:14px;text-align:left}
+  .hero .cnt .btn{margin:0 0 0 auto}
+  .wk{grid-template-columns:repeat(7,112px);overflow-x:auto;padding-bottom:4px}
+  .rub{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .thumbs{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+</style></head>
+<body>
+<div class="mtop"><div class="mk">아라</div><div><b>민준이의 아라 2.0</b><small>중2 · 한빛중 · 코치 김튜터</small></div><button class="bell" onclick="openM('mAlarm')">🔔<i>3</i></button></div>
+<div class="app">
+  <aside class="side">
+    <div class="brand"><div class="mk">아라</div><div><b>아라 2.0</b><small>중등 · 라이브 + 수행·필기 관리</small></div></div>
+    <button class="nav on" data-go="home"><span class="ic">⌂</span>학습 관리</button>
+    <button class="nav" data-go="exam"><span class="ic">◷</span>시험 대비<span class="bd l">D-12</span></button>
+    <button class="nav" data-go="live"><span class="ic">◉</span>라이브 · 쌤 채널<span class="bd">LIVE</span></button>
+    <button class="nav" data-go="su"><span class="ic">✎</span>수행평가 관리<span class="bd">1</span></button>
+    <button class="nav" data-go="note"><span class="ic">▤</span>필기 첨삭<span class="bd l">새 첨삭</span></button>
+    <div class="sep"></div>
+    <div class="cap">내 코치</div>
+    <button class="nav" onclick="mcOpen()"><span class="ic">✦</span>마이코치 AI<span class="bd l">AI</span></button>
+    <button class="nav" onclick="openM('mCoach')"><span class="ic">💬</span>김튜터 코치에게 묻기</button>
+    <button class="nav" onclick="openM('mAlarm')"><span class="ic">🔔</span>알림<span class="bd">3</span></button>
+    <div class="me"><div class="av">민</div><div><b>김민준</b><small>중2 · 한빛중 · 주 2회</small></div></div>
+  </aside>
+
+  <main class="main">
+  <!-- ================= 홈 ================= -->
+  <section data-page="home">
+    <div class="ph"><div><h1>민준이 학습 관리</h1><p id="homeSub">12월 3일 수요일 · 이번 주 할 일 진행 중 · 수행 1건 · 기말 D-12</p></div>
+      <div class="act"><button class="btn ghost" data-go="live">라이브 편성표</button><button class="btn pri" onclick="mcCmd('기말 범위 담아줘')">✦ 코치에게 「기말 범위 담아줘」</button></div></div>
+    <div class="grid split">
+      <div class="stack">
+        <div class="card">
+          <div class="hd"><h3>이번 주 계획표 <span class="sub">코치가 담아 준 할 일 · 누르면 바로 시작</span></h3><span class="chip ind" id="wkN">0/0</span></div>
+          <div class="pw" id="pw"></div>
+          <div class="lg"><span><i style="background:#FF3B3B"></i>라이브</span><span><i style="background:var(--ind)"></i>개념 체크</span><span><i style="background:var(--mat)"></i>문제 풀이</span><span><i style="background:var(--sun)"></i>수행</span><span><i style="background:var(--kor)"></i>필기</span><span><i style="background:var(--ink3)"></i>오답 정리</span></div>
+        </div>
+        <div class="card">
+          <div class="hd"><h3>12월 수행 · 시험 일정 <span class="sub">한빛중 2학년 평가계획 + 학교 공지 자동 추적</span></h3><span class="chip gray">12월</span></div>
+          <div class="cal" id="cal"></div>
+          <div id="trk" style="margin-top:14px"></div>
+        </div>
+      </div>
+      <div class="stack">
+        <div class="card cbox">
+          <div class="hd"><h3>✦ 마이코치 <span class="sub">시키면 계획표에 담아 줘요</span></h3><button class="btn ghost sm" onclick="mcOpen()">대화 보기</button></div>
+          <div class="cmsg" id="cmsg">민준아, 오늘은 <b>논설문 수정본(22:00)</b>이 먼저야. 기말 D-12라 범위 공부도 슬슬 담아 둘까?</div>
+          <div class="cchips"><button onclick="mcCmd('기말 범위 담아줘')">기말 범위 담아줘</button><button onclick="mcCmd('오늘 뭐 해야 돼?')">오늘 뭐 해?</button><button onclick="mcCmd('논설문 반론 어떻게 써?')">수행 도와줘</button><button onclick="mcCmd('이번 주 다시 짜줘')">이번 주 다시 짜줘</button></div>
+          <div class="cin"><input id="cIn" placeholder="예) 수학 범위만 더 담아줘" onkeydown="if(event.key==='Enter'){mcCmd(this.value);this.value=''}"><button class="btn pri sm" onclick="var i=document.getElementById('cIn');mcCmd(i.value);i.value=''">시키기</button></div>
+        </div>
+        <div class="card nl">
+          <div class="hd"><h3>다음 라이브</h3><span class="chip m">수학 개념</span></div>
+          <b style="font-size:15px;display:block;line-height:1.4">함수의 눈 ③ — 그래프는 표를 그림으로 바꾼 것</b>
+          <div class="cap2" style="margin-top:4px">도윤 쌤 · 내일 목 21:00 · 60분 · 기말 범위와 겹쳐요</div>
+          <div style="display:flex;align-items:center;gap:10px;margin-top:12px"><div><div class="cd" id="cd">1일 9:57</div><div class="cap2">시작까지</div></div><button class="btn lime sm" id="remindBtn" style="margin-left:auto" onclick="remind(this)">🔔 알림 받기</button></div>
+        </div>
+        <div class="card">
+          <div class="hd"><h3>첨삭 도착</h3><span class="chip red">새로 1</span></div>
+          <button class="note" style="width:100%;display:block;max-height:180px" data-go="note" aria-label="국어 필기 첨삭 보기"><div id="homeNote"></div></button>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-top:10px"><div><b style="font-size:13.5px">국어 문해력 ③ 필기 · A-</b><div class="cap2">김튜터 코치 · 12/3 08:40</div></div><button class="btn soft sm" data-go="note">보기</button></div>
+          <div class="row" style="margin-top:10px"><span class="chip sun">수행</span><div class="tt"><b>논설문 초안 첨삭 · 코멘트 3</b><small>12/2 21:48 · 수정본 오늘 22:00</small></div><button class="btn ghost sm" data-go="su">보기</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 시험 대비 ================= -->
+  <section data-page="exam" class="hide">
+    <div class="ph"><div><h1>시험 대비 · 2학기 기말</h1><p>범위표를 올리면 남은 날짜로 대비 계획표를 세우고, 범위 단원 문제를 자동으로 배정해요</p></div>
+      <div class="act"><button class="btn ghost" onclick="exChange()">범위 변경 공지 (시연)</button><label class="btn pri" for="exFile2">📷 범위표 올리기</label><input id="exFile2" type="file" accept="image/*,.pdf,.hwp" class="hide" onchange="exUp(this)"></div></div>
+    <div class="exh">
+      <div class="dd"><small>2학기 기말</small>D-12</div>
+      <div><b>한빛중 2학년 · 12/15(월) ~ 12/17(수)</b><p id="exState">날짜는 학교 공지에서 감지됨 · 범위표는 아직 없어요</p></div>
+      <div style="display:flex;gap:16px;text-align:center" id="exKpi"></div>
+    </div>
+    <div class="parse" id="parse"><div class="spin"></div><span id="parseT">범위표를 읽는 중…</span></div>
+    <div class="card" style="margin-top:16px">
+      <div class="hd"><h3>기말 대비 계획표 <span class="sub" id="epSub">범위표를 올리면 자동으로 세워져요</span></h3><span class="chip ind" id="epN">—</span></div>
+      <div class="ep" id="ep"></div>
+    </div>
+    <div class="grid g2" style="margin-top:16px">
+      <div class="card">
+        <div class="hd"><h3>자동 배정 문제 <span class="sub">범위 단원 × 내 정답률 — 약한 단원일수록 많이</span></h3><span class="chip gray" id="aqN">0문항</span></div>
+        <div id="aq"><div class="ghost-empty">범위표가 들어오면 단원별로 문제가 배정돼요</div></div>
+      </div>
+      <div class="card rng">
+        <div class="hd"><h3>시험 범위</h3><span class="cap2" id="rngT">—</span></div>
+        <div id="rng"><div class="ghost-empty">아직 등록된 범위가 없어요 · 엄마가 학부모 앱에서 올려도 같이 반영돼요<br><button class="btn soft sm" style="margin-top:10px" onclick="mcCmd('기말 범위 담아줘')">범위표 없이 대단원 기준으로 먼저 짜기</button></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 라이브 · 쌤 채널 ================= -->
+  <section data-page="live" class="hide">
+    <div class="ph"><div><h1>라이브 · 쌤 채널</h1><p>진도 수업이 아니에요 — 쌤이 준비한 시리즈를 정해진 시간에 송출해요. 주 1~2개 고르기</p></div>
+      <div class="act"><div class="seg" id="bandSeg"><button class="on" onclick="band('mid')">중등 · 60분</button><button onclick="band('el')">초등 고학년 · 40분</button><button onclick="band('lo')">초등 저학년 · 30분</button></div></div></div>
+    <div class="card" style="margin-bottom:16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+      <span class="live-dot"></span><b style="font-size:14px">라이브는 이렇게 송출돼요 — 윤슬 쌤 「긴 글 해부학 ③」</b><span class="chip gray">화 21:00 · 동시 시청 1,310명 · 채팅·투표로만 참여</span>
+      <button class="btn pri sm" style="margin-left:auto" data-shell="live">방송 화면 보기</button>
+    </div>
+    <div class="grid g4" id="tcGrid"></div>
+    <p class="cap2" style="margin-top:14px">내 신청: <b id="myCnt" style="color:var(--ind)">2</b>/2 · 주 2개까지 · 신청 바꾸기는 다음 주 월요일부터 적용</p>
+  </section>
+
+  <!-- ================= 수행평가 관리 ================= -->
+  <section data-page="su" class="hide">
+    <div class="ph"><div><h1>국어 · 논설문 쓰기</h1><p>한빛중 2학년 · 20점 · 12/9(화) 3교시 제출 · 「청소년 SNS 사용 시간 제한」 찬반 중 택1</p></div>
+      <div class="act"><button class="btn ghost" onclick="openM('mPlan')">역산 플랜 보기</button><label class="btn pri" for="suFile">수정본 올리기</label><input id="suFile" type="file" accept="image/*,.pdf,.hwp,.docx" class="hide" onchange="suUp(this)"></div></div>
+    <div class="card" style="margin-bottom:16px">
+      <div class="steps" id="suSteps">
+        <div class="st done">공지 감지<br>11/28</div><div class="st done">역산 플랜<br>11/28</div><div class="st done">초안<br>12/1</div><div class="st done">코치 첨삭<br>12/2</div><div class="st now">수정본<br>오늘</div><div class="st">최종 점검<br>12/7</div><div class="st">제출<br>12/9</div>
+      </div>
+    </div>
+    <div class="grid split">
+      <div class="card">
+        <div class="hd"><h3>내 초안 <span class="sub">빨간 밑줄을 누르면 코멘트가 열려요</span></h3><span class="chip gray">초안 · 612자</span></div>
+        <div class="draft" id="draft">
+          <p><b style="color:var(--ink)">청소년 SNS 사용 시간, 정해야 한다</b></p>
+          <p>요즘 청소년들은 하루에 SNS를 많이 사용한다. <mark data-c="1">나도 하루에 3시간 넘게 쓰는 날이 많다.<sup>1</sup></mark> 그래서 나는 청소년의 SNS 사용 시간을 제한해야 한다고 생각한다.</p>
+          <p>첫째, SNS를 오래 하면 잠이 줄어든다. 밤늦게까지 영상을 보다 보면 다음 날 수업에 집중하기 어렵다. <mark data-c="2">둘째, 공부할 때 알림이 오면 집중이 끊긴다.<sup>2</sup></mark></p>
+          <p><mark data-c="3">따라서 SNS 사용 시간을 정해야 한다.<sup>3</sup></mark></p>
+        </div>
+      </div>
+      <div class="stack">
+        <div class="card">
+          <div class="hd"><h3>김튜터 코치 첨삭</h3><span class="chip lime">12/2 21:48</span></div>
+          <div class="stack" style="gap:8px" id="cmts">
+            <div class="cmt" data-c="1"><div class="n">1</div><div><b>경험은 근거가 약해요</b><p>내 이야기 대신 통계나 조사 결과로 바꿔 보자. 화요일 라이브 「근거의 종류」 표를 참고해.</p></div></div>
+            <div class="cmt" data-c="2"><div class="n">2</div><div><b>근거마다 뒷받침 한 줄</b><p>"집중이 끊긴다"를 보여 주는 예시나 자료를 한 문장 붙이면 점수 기준 「근거의 타당성」을 채워요.</p></div></div>
+            <div class="cmt" data-c="3"><div class="n">3</div><div><b>반론-재반박 문단이 없어요</b><p>"스스로 조절할 권리" 같은 반대 의견을 먼저 쓰고 다시 꺾는 문단을 넣자. 평가 기준 5개 중 1개가 이거야.</p></div></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="hd"><h3>채점 기준 맞춰 보기</h3><span class="sub cap2">학교 공지 기준</span></div>
+          <div class="row"><div class="tt"><b>주장의 명확성</b></div><span class="chip lime">충족</span></div>
+          <div class="row"><div class="tt"><b>근거의 타당성</b></div><span class="chip sun">보완</span></div>
+          <div class="row"><div class="tt"><b>반론 고려</b></div><span class="chip red" id="rubRe">없음</span></div>
+          <div class="row"><div class="tt"><b>문단 구성</b></div><span class="chip lime">충족</span></div>
+          <div class="row"><div class="tt"><b>맞춤법·분량 (600~800자)</b></div><span class="chip lime">612자</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 필기 첨삭 ================= -->
+  <section data-page="note" class="hide">
+    <div class="ph"><div><h1>필기 첨삭</h1><p>라이브 듣고 쓴 노트를 사진으로 올리면, 다음 날 오전까지 코치가 빨간 펜으로 봐 줘요</p></div>
+      <div class="act"><button class="btn ghost" id="markTgl" onclick="markT()">첨삭 숨기기</button></div></div>
+    <div class="grid split">
+      <div class="card">
+        <div class="hd"><h3 id="nTitle">국어 문해력 ③ — 긴 글은 문단의 역할로 읽는다</h3><span class="chip lime" id="nGrade">A-</span></div>
+        <div class="note" id="noteBig"></div>
+      </div>
+      <div class="stack">
+        <div class="card">
+          <div class="hd"><h3>필기 점수</h3><span class="cap2" id="nWho">김튜터 코치 · 12/3 08:40</span></div>
+          <div class="rub" id="nRub"></div>
+          <div class="stack" style="gap:8px;margin-top:14px" id="nCmts"></div>
+        </div>
+        <div class="card">
+          <div class="hd"><h3>새 필기 올리기</h3><span class="chip ind">수학 개념 ③ (목)</span></div>
+          <label class="drop" for="nf"><b>📷 노트 사진 찍어 올리기</b><small>한 수업에 한 장 · 금 22:00까지 올리면 토 오전 첨삭</small><div id="nfPrev"></div></label>
+          <input id="nf" type="file" accept="image/*" class="hide" onchange="noteUp(this)">
+        </div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:16px">
+      <div class="hd"><h3>지난 필기</h3><span class="cap2">이번 달 4장 · 평균 B+ → A-</span></div>
+      <div class="thumbs">
+        <button class="on" onclick="pickNote('kor',this)"><div class="pv"><i>코멘트 3</i></div><b>국어 문해력 ③</b><small>12/2 · A-</small></button>
+        <button onclick="pickNote('mat',this)"><div class="pv"><i>코멘트 3</i></div><b>수학 개념 ②</b><small>11/27 · B+</small></button>
+        <button onclick="toast('국어 문해력 ② 필기 — 첨삭 완료 · B+ (11/25)')"><div class="pv"><i>코멘트 2</i></div><b>국어 문해력 ②</b><small>11/25 · B+</small></button>
+        <button onclick="toast('수학 개념 ① 필기 — 첨삭 완료 · B (11/20)')"><div class="pv"><i>코멘트 4</i></div><b>수학 개념 ①</b><small>11/20 · B</small></button>
+      </div>
+    </div>
+  </section>
+  </main>
+</div>
+
+<nav class="tabbar">
+  <button class="on" data-go="home"><span class="ic">⌂</span>관리</button>
+  <button data-go="exam"><span class="ic">◷</span>시험</button>
+  <button data-go="live"><span class="ic">◉</span>라이브</button>
+  <button data-go="su"><span class="ic">✎</span>수행</button>
+  <button data-go="note"><span class="ic">▤</span>필기</button>
+</nav>
+
+<!-- 마이코치 (AI) -->
+<button class="mcFab" onclick="mcOpen()" aria-label="마이코치 열기"><span>AI</span>마이코치</button>
+<aside class="mc" id="mc" aria-label="마이코치">
+  <div class="mcH"><div class="av" style="background:var(--lime);color:var(--ind-d)">AI</div><div><b>마이코치</b><small>민준이 기록을 보고 같이 정해요 · 김튜터 코치가 매일 확인</small></div><button class="x" onclick="mcClose()" aria-label="닫기">✕</button></div>
+  <div class="mcB" id="mcB"></div>
+  <div class="mcChips" id="mcChips"></div>
+  <div class="mcI"><input id="mcIn" placeholder="예) 오늘 뭐부터 해? · 논설문 반론 어떻게 써?" onkeydown="if(event.key==='Enter')mcSend()"><button class="btn pri" onclick="mcSend()">보내기</button></div>
+</aside>
+<div class="modal" id="mPlay"><div class="box" style="width:min(820px,100%)"><button class="x">✕</button>
+  <div class="cap2" id="plSrc" style="font-weight:800"></div>
+  <h3 style="font-size:20px;font-weight:800;margin:2px 0 14px" id="plT"></h3>
+  <div id="plCk">
+    <div class="ckc" style="box-shadow:none">
+      <div class="pg" id="ckPg"></div>
+      <div class="src" id="ckSrc"></div>
+      <div class="sen" id="ckSen"></div>
+      <div class="hint" id="ckHint"></div>
+      <div class="acts" id="ckActs"><button class="btn pri" onclick="ckCheck()">확인</button><button class="btn ghost" onclick="ckHintShow()">첫 글자 힌트</button></div>
+      <div class="say" id="say">
+        <div class="row1"><span class="lbl">① 쌤 발음 듣기</span><button class="btn soft sm" onclick="ckSpeak()">▶ 다시 듣기</button><span class="lbl" style="margin-left:10px">② 따라 말하기</span></div>
+        <div class="row1" style="margin-top:10px"><button class="mic" id="mic" onclick="ckRec()" aria-label="녹음">🎙</button><div class="wv" id="wv"></div><span class="cap2" id="micT">누르고 문장을 따라 읽어요 (최대 6초)</span></div>
+        <div class="score" id="score"><div class="n" id="scN">0<small>점</small></div><div class="bars" id="scB"></div><div class="demo" id="scDemo"></div></div>
+        <div class="acts"><button class="btn pri" id="ckNext" onclick="ckNext()" disabled>다음 문장 →</button></div>
+      </div>
+    </div>
+  </div>
+  <div id="plQz"><div class="hd" style="display:flex;justify-content:space-between;align-items:center"><span class="cap2">1차 시도만 점수에 들어가요 · 틀리면 이유 한 줄 → 해설</span><span class="chip gray" id="qzSc">0/0</span></div><div id="qz"></div></div>
+  <div id="plOx"></div>
+</div></div>
+<!-- 모달들 -->
+<div class="modal" id="mAlarm"><div class="box"><button class="x">✕</button>
+  <h3 style="font-size:18px;font-weight:800;margin-bottom:14px">알림</h3>
+  <div class="row"><span class="chip red">첨삭</span><div class="tt"><b>국어 문해력 ③ 필기 첨삭이 도착했어요</b><small>오늘 08:40 · 코멘트 3개</small></div><button class="btn soft sm" onclick="closeM('mAlarm');go('note')">보기</button></div>
+  <div class="row"><span class="chip sun">수행</span><div class="tt"><b>논설문 수정본 — 오늘 22:00까지</b><small>D-6 · 코치가 내일 아침 다시 봐요</small></div><button class="btn soft sm" onclick="closeM('mAlarm');go('su')">보기</button></div>
+  <div class="row"><span class="chip m">라이브</span><div class="tt"><b>내일 21:00 수학 개념 ③</b><small>도윤 쌤 · 60분</small></div><button class="btn soft sm" onclick="closeM('mAlarm');remind(document.getElementById('remindBtn'))">알림 받기</button></div>
+</div></div>
+<div class="modal" id="mCoach"><div class="box"><button class="x">✕</button>
+  <h3 style="font-size:18px;font-weight:800">김튜터 코치에게 묻기</h3><p class="cap2" style="margin:4px 0 14px">평일 저녁 답변 · 라이브 쌤이 아니라 나를 맡은 코치가 답해요</p>
+  <div class="coach" style="margin-bottom:12px"><div class="av">김</div><div><b>김튜터 코치</b><p>논설문 2문단에 반론-재반박만 넣으면 돼. 막히면 여기 물어봐.</p></div></div>
+  <div id="qList" class="stack" style="gap:8px;margin-bottom:10px"></div>
+  <textarea id="qIn" rows="3" placeholder="예) 반론을 어디에 넣는 게 좋아요?" style="width:100%;border:1px solid var(--line);border-radius:12px;padding:12px;resize:none"></textarea>
+  <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn ghost sm" onclick="qFill('반론을 몇 번째 문단에 넣어야 해요?')">반론 위치</button><button class="btn ghost sm" onclick="qFill('통계 자료는 어디서 찾아요?')">통계 찾기</button><button class="btn pri" style="margin-left:auto" onclick="qSend()">보내기</button></div>
+</div></div>
+<div class="modal" id="mPlan"><div class="box"><button class="x">✕</button>
+  <h3 style="font-size:18px;font-weight:800">역산 플랜 · 논설문 쓰기</h3><p class="cap2" style="margin:4px 0 14px">세부 공지(11/28) 감지 → 제출일(12/9)에서 거꾸로 계산 · 하루 20~30분</p>
+  <div class="row"><span class="chip gray">11/28</span><div class="tt"><b>주제 고르기 · 찬반 정하기</b></div><span class="chip lime">완료</span></div>
+  <div class="row"><span class="chip gray">11/29–30</span><div class="tt"><b>근거 3개 모으기 (통계·사례·전문가)</b></div><span class="chip lime">완료</span></div>
+  <div class="row"><span class="chip gray">12/1</span><div class="tt"><b>초안 올리기</b></div><span class="chip lime">완료</span></div>
+  <div class="row"><span class="chip gray">12/2</span><div class="tt"><b>코치 첨삭</b></div><span class="chip lime">완료</span></div>
+  <div class="row"><span class="chip ind">12/3</span><div class="tt"><b>수정본 — 반론·재반박 문단 넣기</b></div><span class="chip sun">오늘</span></div>
+  <div class="row"><span class="chip gray">12/7</span><div class="tt"><b>최종 점검 (맞춤법·분량)</b></div><span class="chip gray">예정</span></div>
+  <div class="row"><span class="chip gray">12/9</span><div class="tt"><b>학교 제출 (3교시)</b></div><span class="chip gray">예정</span></div>
+</div></div>
+
+<script src="app.js"></script>
+<script src="notes.js"></script>
+<script>
+document.getElementById('homeNote').innerHTML=noteKor(true);
+/* 카운트다운 (데모: 목 21:00까지) */
+var cdSec=34*3600+57*60+40;
+setInterval(function(){cdSec--;var d=Math.floor(cdSec/86400),h=Math.floor(cdSec%86400/3600),m=Math.floor(cdSec%3600/60);document.getElementById('cd').textContent=(d?d+'일 ':'')+h+':'+String(m).padStart(2,'0')},1000);
+function remind(b){if(b.dataset.on){toast('이미 알림 예약됨 — 목 20:50에 카톡으로 알려줄게');return}b.dataset.on=1;b.textContent='✓ 알림 예약됨';toast('목 20:50 시작 10분 전에 알림을 보낼게요')}
+/* 쌤 채널 */
+var TC={
+ mid:[
+  {c:'k',col:'#E5484D',av:'윤',n:'윤슬 쌤',tag:'국어 문해력 · 논술',f:'구독 12.4천',s:'긴 글 해부학 (8주)',sd:'화 21:00 · 60분 · 비문학 구조 읽기 → 요약 → 논술 한 단락',on:1,v:'평균 1,310명'},
+  {c:'m',col:'#1FA463',av:'도',n:'도윤 쌤',tag:'개념수학',f:'구독 9.8천',s:'함수의 눈 (6주)',sd:'목 21:00 · 60분 · 학교 진도와 무관한 개념 골격',on:1,v:'평균 1,126명'},
+  {c:'m',col:'#0E8A6A',av:'하',n:'하람 쌤',tag:'수학 논술',f:'구독 4.1천',s:'증명으로 말하기 (6주)',sd:'토 10:00 · 60분 · 풀이를 문장으로 설명하는 훈련',v:'평균 480명'},
+  {c:'e',col:'#3B6FE6',av:'에',n:'에린 쌤',tag:'영어 (플러스)',f:'구독 7.2천',s:'문장 뼈대로 읽기 (8주)',sd:'수 21:00 · 60분 · 구문 → 긴 문장 독해',v:'평균 1,050명'}],
+ el:[
+  {c:'k',col:'#E5484D',av:'윤',n:'윤슬 쌤',tag:'독서 논술',f:'구독 12.4천',s:'한 권 끝까지 읽기 (6주)',sd:'화 17:00 · 40분 · 초4~6',v:'평균 860명'},
+  {c:'m',col:'#1FA463',av:'도',n:'도윤 쌤',tag:'개념수학',f:'구독 9.8천',s:'분수가 보이는 수학 (6주)',sd:'목 17:00 · 40분 · 초4~6',v:'평균 940명'},
+  {c:'m',col:'#0E8A6A',av:'하',n:'하람 쌤',tag:'수학 논술',f:'구독 4.1천',s:'왜 그런지 말해 봐 (6주)',sd:'토 11:30 · 40분 · 초5~6',v:'평균 310명'},
+  {c:'e',col:'#3B6FE6',av:'에',n:'에린 쌤',tag:'영어 (플러스)',f:'구독 7.2천',s:'파닉스 다음, 문장 (6주)',sd:'수 17:00 · 40분 · 초4~6',v:'평균 720명'}],
+ lo:[
+  {c:'k',col:'#E5484D',av:'봄',n:'봄비 쌤',tag:'읽기 · 말하기',f:'구독 6.3천',s:'그림책 소리 내어 읽기 (4주)',sd:'수 16:00 · 30분 · 초1~3',v:'평균 640명'},
+  {c:'m',col:'#1FA463',av:'도',n:'도윤 쌤',tag:'수 감각',f:'구독 9.8천',s:'손으로 세는 수학 (4주)',sd:'금 16:00 · 30분 · 초1~3',v:'평균 590명'}]
+};
+var curBand='mid';
+function band(b){curBand=b;renderTC()}
+function renderTC(){
+  var h='';TC[curBand].forEach(function(t,i){
+    h+='<div class="tc"><div class="cv" style="background:linear-gradient(135deg,'+t.col+','+t.col+'cc)"><span class="fl">'+t.f+'</span>'+(t.live?'<span class="chip" style="background:#FF3B3B;color:#fff;position:absolute;left:14px;top:12px">● LIVE</span>':'')+'<div class="av" style="color:'+t.col+'">'+t.av+'</div></div>'+
+      '<div class="bd"><b>'+t.n+'</b><span class="tag">'+t.tag+'</span><div class="ser">'+t.s+'<small>'+t.sd+'</small></div><div class="meta"><span class="chip '+t.c+'">'+(t.c==='k'?'국어':t.c==='m'?'수학':'영어')+'</span><span class="chip gray">'+t.v+'</span></div></div>'+
+      '<div class="ft"><button class="btn '+(t.on?'pri':'ghost')+' sm" onclick="sub(\''+curBand+'\','+i+',this)">'+(t.on?'✓ 신청됨':'신청하기')+'</button><button class="btn soft sm" onclick="preview(\''+t.n+'\',\''+t.s+'\')">맛보기</button></div></div>';
+  });
+  document.getElementById('tcGrid').innerHTML=h;
+  if(curBand!=='mid')document.getElementById('tcGrid').insertAdjacentHTML('afterbegin','');
+}
+function sub(b,i,btn){
+  if(b!=='mid'){toast('민준이는 중2라 중등(60분) 편성만 신청할 수 있어요');return}
+  var t=TC.mid[i],cnt=TC.mid.filter(function(x){return x.on}).length;
+  if(t.on){t.on=0;toast(t.n+' 「'+t.s+'」 신청 취소 — 다음 주부터 빠져요')}
+  else if(cnt>=2){toast('주 2개까지예요 — 다른 하나를 먼저 취소해 주세요');return}
+  else{t.on=1;toast(t.n+' 「'+t.s+'」 신청 완료 — 다음 주부터 시간표에 들어가요')}
+  document.getElementById('myCnt').textContent=TC.mid.filter(function(x){return x.on}).length;renderTC();
+}
+function preview(n,s){toast(n+' 「'+s+'」 1회차 다시보기 5분 맛보기를 틀어요');setTimeout(function(){shell('live')},700)}
+renderTC();
+/* 수행 첨삭 연동 */
+document.addEventListener('click',function(e){
+  var m=e.target.closest('[data-c]');if(!m||!m.closest('#draft,#cmts'))return;
+  var c=m.dataset.c;
+  document.querySelectorAll('#draft mark,#cmts .cmt').forEach(function(x){x.classList.toggle('on',x.dataset.c===c)});
+});
+function suUp(inp){
+  if(!inp.files[0])return;
+  var st=document.querySelectorAll('#suSteps .st');st[4].className='st done';st[5].className='st now';
+  document.getElementById('rubRe').className='chip sun';document.getElementById('rubRe').textContent='검토 중';
+  toast('수정본 「'+inp.files[0].name+'」 올렸어요 — 김튜터 코치가 내일 아침까지 다시 봐요');
+}
+/* 필기 */
+var NOTES={
+ kor:{t:'국어 문해력 ③ — 긴 글은 문단의 역할로 읽는다',g:'A-',w:'김튜터 코치 · 12/3 08:40',r:[['구조','A'],['핵심어','A'],['예시','B+'],['자기 말','A']],
+  c:[['반론→재반박 연결이 빠졌어요','④와 ⑤ 사이에 화살표를 그리고 "왜 다시 꺾었나"를 한 줄 적어 두자.'],['근거 종류를 표시해요','통계·사례·전문가 중 무엇인지 옆에 적으면 논설문 근거로 그대로 써먹어.'],['자기 말 요약 아주 좋아요','이 문장을 논설문 반론 문단 첫 줄로 써도 돼.']],svg:noteKor},
+ mat:{t:'수학 개념 ② — 함수는 관계다',g:'B+',w:'김튜터 코치 · 11/28 09:12',r:[['구조','B+'],['핵심어','A'],['예시','A'],['자기 말','B']],
+  c:[['그래프 눈금 간격을 일정하게','간격이 달라서 기울기 2가 아니라 3처럼 보여요. 칸을 세서 그려 보자.'],['함수 아님 예시 정확해요','x 하나에 y 둘 — 이 예시를 대응표 옆에 붙여 두면 시험 전 복습에 좋아.'],['"자판기" 비유 최고','이 비유로 친구한테 설명해 보면 3분 스피치 연습도 돼.']],svg:noteMat}
+};
+var curNote='kor',marks=true;
+function drawNote(){
+  var n=NOTES[curNote];
+  document.getElementById('noteBig').innerHTML=n.svg(marks);
+  document.getElementById('nTitle').textContent=n.t;document.getElementById('nGrade').textContent=n.g;document.getElementById('nWho').textContent=n.w;
+  document.getElementById('nRub').innerHTML=n.r.map(function(x){return '<div class="it"><b>'+x[1]+'</b><small>'+x[0]+'</small></div>'}).join('');
+  document.getElementById('nCmts').innerHTML=n.c.map(function(x,i){return '<div class="cmt"><div class="n">'+(i+1)+'</div><div><b>'+x[0]+'</b><p>'+x[1]+'</p></div></div>'}).join('');
+}
+function pickNote(k,b){curNote=k;document.querySelectorAll('.thumbs button').forEach(function(x){x.classList.toggle('on',x===b)});drawNote()}
+function markT(){marks=!marks;document.getElementById('markTgl').textContent=marks?'첨삭 숨기기':'첨삭 보기';drawNote()}
+function noteUp(inp){
+  var f=inp.files[0];if(!f)return;var r=new FileReader();
+  r.onload=function(){document.getElementById('nfPrev').innerHTML='<img src="'+r.result+'" alt="올린 필기">'};r.readAsDataURL(f);
+  toast('수학 개념 ③ 필기를 올렸어요 — 토 오전까지 김튜터 코치가 첨삭해요');
+}
+drawNote();
+/* 코치 질문 */
+function qFill(s){document.getElementById('qIn').value=s}
+function qSend(){var v=document.getElementById('qIn').value.trim();if(!v){toast('질문을 적어 주세요');return}
+  var l=document.getElementById('qList');l.insertAdjacentHTML('beforeend','<div class="cmt" style="cursor:default"><div class="n" style="background:var(--ind)">나</div><div><p style="color:var(--ink)">'+v.replace(/</g,'&lt;')+'</p><p class="cap2">방금 · 코치 확인 전</p></div></div>');
+  document.getElementById('qIn').value='';toast('김튜터 코치에게 보냈어요 — 오늘 저녁 안에 답해요')}
+/* ===== 학습 관리 엔진: 주간 계획표 · 월 일정 · 마이코치 담기 ===== */
+var DAYS=['월','화','수','목','금','토','일'],DATES=[1,2,3,4,5,6,7],TODAY=2;
+var COL={live:'#FF3B3B',ck:'var(--ind)',qz:'var(--mat)',su:'var(--sun)',note:'var(--kor)',ox:'var(--ink3)'};
+var W=[
+ [{t:'su',b:'수행 · 논설문 초안',s:'코치 첨삭으로 제출',dn:1},{t:'ck',b:'개념 체크 5문장',s:'지난주 수학 라이브',set:'mat',dn:1}],
+ [{t:'live',b:'국어 라이브 21:00',s:'긴 글 해부학 ③',dn:1},{t:'note',b:'필기 사진 올리기',s:'라이브 끝나고',dn:1}],
+ [{t:'su',b:'수행 · 수정본',s:'22:00 마감 · 반론 문단'},{t:'ck',b:'개념 체크 5문장',s:'어제 국어 라이브',set:'live'},{t:'qz',b:'이어서 문제 4',s:'체크한 개념으로',set:'after'}],
+ [{t:'live',b:'수학 라이브 21:00',s:'함수의 눈 ③'},{t:'note',b:'필기 사진 올리기',s:'금 22:00까지'}],
+ [{t:'ck',b:'개념 체크 5문장',s:'목 수학 라이브',set:'mat'}],
+ [],
+ [{t:'su',b:'수행 · 최종 점검',s:'분량·맞춤법'}]
+];
+var exRange=false,exFilled=false,exChanged=false;
+function bid(d,i){return d+'-'+i}
+function renderW(){
+  var tot=0,dn=0;
+  document.getElementById('pw').innerHTML=W.map(function(arr,d){return '<div class="pd'+(d===TODAY?' today':'')+'"><div class="dh"><span>'+DAYS[d]+'</span><span>'+(d===TODAY?'오늘':'12/'+DATES[d])+'</span></div>'+arr.map(function(x,i){tot++;if(x.dn)dn++;return '<button class="blk'+(x.dn?' dn':'')+(x.nw?' nw':'')+'" style="--c:'+COL[x.t]+'" onclick="playBlock('+d+','+i+')"><b>'+x.b+'</b>'+(x.by?'<span class="by">'+x.by+'</span>':'')+'<small>'+x.s+'</small></button>'}).join('')+'</div>'}).join('');
+  W.forEach(function(a){a.forEach(function(x){x.nw=0})});
+  document.getElementById('wkN').textContent=dn+'/'+tot+' 완료';
+  document.getElementById('homeSub').textContent='12월 3일 수요일 · 이번 주 할 일 '+tot+'개 중 '+dn+'개 완료 · 수행 1건 진행 · 기말 D-12';
+}
+/* 월 일정 */
+var EV={9:[['k','국어 논설문 제출']],12:[['m','수학 통계 포스터']],15:[['x','기말 국어·수학']],16:[['x','기말 영어']],17:[['x','기말 마지막날']],22:[['e','영어 발표']]};
+function renderCal(){
+  var h=DAYS.map(function(d){return '<div class="wd">'+d+'</div>'}).join('');
+  for(var dd=1;dd<=31;dd++){var wd=(dd-1)%7,ex=dd>=15&&dd<=17;
+    h+='<div class="c'+(dd===3?' t':'')+(ex&&dd!==3?' ex':'')+'">'+dd+(EV[dd]||[]).map(function(e){return '<span class="ev '+e[0]+'">'+e[1]+'</span>'}).join('')+((wd===1||wd===3)&&dd<15?'<span class="lv" title="라이브"></span>':'')+'</div>'}
+  h+='<div class="c o"></div><div class="c o"></div><div class="c o"></div><div class="c o"></div>';
+  document.getElementById('cal').innerHTML=h;
+  var T=[
+   ['k','국어 · 논설문 쓰기 (20점)','12/9 제출 · 초안 첨삭 완료 → 수정본 오늘',5,7,'<button class="btn pri sm" data-go="su">수정본</button>'],
+   ['m','수학 · 통계 포스터 (15점)','12/12 · 대단원만 공지 · 세부 범위 뜨면 바로 플랜',1,6,'<span class="chip gray">공지 대기</span>'],
+   ['e','영어 · 자기소개 발표 (10점)','12/22 · 원고 → 녹음 리허설 → 코치 코멘트',0,5,'<button class="btn ghost sm" onclick="mcCmd(\'영어 발표 일정 넣어줘\')">코치에게 넣기</button>'],
+   ['x','2학기 기말고사','12/15~17 · '+(exRange?'범위표 등록됨 (12/3)':'날짜만 감지 · 범위표 없음'),exRange?3:(exFilled?2:0),6,exRange?'<button class="btn pri sm" data-go="exam">대비 계획표</button>':'<label class="btn ghost sm" for="exFile">📷 범위표</label><input id="exFile" type="file" accept="image/*,.pdf,.hwp" class="hide" onchange="exUp(this)">']
+  ];
+  document.getElementById('trk').innerHTML='<div class="trk">'+T.map(function(t){return '<div class="row"><span class="chip '+(t[0]==='x'?'dark':t[0])+'" style="min-width:44px;justify-content:center">'+(t[0]==='k'?'국어':t[0]==='m'?'수학':t[0]==='e'?'영어':'시험')+'</span><div class="tt"><b>'+t[1]+'</b><small>'+t[2]+'</small><div class="prg">'+Array.apply(null,Array(t[4])).map(function(_,i){return '<i class="'+(i<t[3]?'d':'')+'"></i>'}).join('')+'</div></div>'+t[5]+'</div>'}).join('')+'</div>'+
+   (exRange?'<div class="cap2" style="margin-top:8px">기말 범위 — 국어 3. 설득하는 글 · 수학 Ⅲ. 일차함수 ~ Ⅳ-1 · 영어 Lesson 5~7 (학교가 바꾸면 다시 짜요)</div>':'');
+}
+function coachSay(h){document.getElementById('cmsg').innerHTML=h}
+/* ===== 시험 대비: 범위표 → 대비 계획표 자동 + 문제 자동 배정 ===== */
+var EPD=[['12/3','수'],['12/4','목'],['12/5','금'],['12/6','토'],['12/7','일'],['12/8','월'],['12/9','화'],['12/10','수'],['12/11','목'],['12/12','금'],['12/13','토'],['12/14','일'],['12/15','월']];
+var EP=null,AQ=[];
+function mkI(t,b,s,set){return {t:t,b:b,s:s,set:set}}
+function buildEP(base){
+  var c=base==='range';
+  EP=[
+   [mkI('qz','수학 그래프',c?'범위 문제 4':'대단원 문제 4','mex')],
+   [mkI('ck','국어 설득하는 글',c?'핵심 5문장':'대단원 5문장','kex')],
+   [mkI('ck','영어 L5~7',c?'본문 5문장':'단원 5문장','eex'),mkI('qz','영어 범위',c?'문제 3':'문제 3','eex')],
+   [mkI('ox','오답 정리','이번 주 틀린 것')],
+   [mkI('qz','수학 그래프 2회차','다시 4','mex')],
+   [mkI('qz','수학 일차함수 뜻','문제 4','after'),mkI('ck','수학 개념 체크','5문장','mat')],
+   [mkI('qz','국어 범위','문제 4','after')],
+   [mkI('qz','영어 범위 2회차','문제 3','eex')],
+   [mkI('qz','수학 일차방정식','문제 4','mex')],
+   [mkI('ox','총정리 · 수학','틀린 것 전부')],
+   [mkI('ox','총정리 · 국어·영어','틀린 것 전부')],
+   [mkI('ck','총정리 · 말하기','틀린 문장 다시','live')],
+   []];
+  AQ=c?[
+   ['m','수학','Ⅲ-2 일차함수의 그래프',60,14,1],['m','수학','Ⅲ-1 일차함수의 뜻',74,8],['m','수학','Ⅳ-1 일차함수와 일차방정식',81,6],
+   ['k','국어','3. 설득하는 글 (논설문)',78,8],['e','영어','Lesson 5 현재완료',85,4],['e','영어','Lesson 6 to부정사',72,5],['e','영어','Lesson 7 관계대명사',69,5]]
+  :[['m','수학','Ⅲ. 일차함수 (대단원)',66,16,1],['k','국어','3단원 (대단원)',78,8],['e','영어','Lesson 5~7 (대단원)',75,12]];
+}
+function renderEP(){
+  var st=document.getElementById('exState');
+  if(!EP){document.getElementById('ep').innerHTML='<div class="ghost-empty" style="grid-column:1/-1">범위표 사진 한 장이면 D-12부터 시험날까지 계획표가 세워져요</div>';document.getElementById('exKpi').innerHTML='';return}
+  var tot=0,dn=0;
+  document.getElementById('ep').innerHTML=EP.map(function(arr,i){var d=12-i,cls=i===0?' t':(d<=3&&d>0?' z':(d===0?' x':''));
+    return '<div class="d'+cls+'"><div class="h"><b>'+(d===0?'D-day':'D-'+d)+'</b>'+EPD[i][0]+' '+EPD[i][1]+'</div>'+(d===0?'<div class="em" style="color:#fff">기말 시작</div>':'')+arr.map(function(x,j){tot++;if(x.dn)dn++;return '<button class="i'+(x.dn?' dn':'')+(x.nw?' nw':'')+'" style="--c:'+COL[x.t]+'" onclick="playEP('+i+','+j+')">'+x.b+'<small>'+x.s+'</small></button>'}).join('')+'</div>'}).join('');
+  EP.forEach(function(a){a.forEach(function(x){x.nw=0})});
+  document.getElementById('epN').textContent=dn+'/'+tot+' 완료';
+  document.getElementById('epSub').textContent=exRange?'범위표 기준 · 약한 단원 먼저 · D-3부터 총정리':'대단원 기준 (범위표 오면 맞춰 다시 세움)';
+  var n=AQ.reduce(function(a,r){return a+r[4]},0);document.getElementById('aqN').textContent=n+'문항';
+  document.getElementById('aq').innerHTML=AQ.map(function(r){return '<div class="aqr"><span class="chip '+r[0]+'" style="justify-content:center">'+r[1]+'</span><div><b>'+r[2]+'</b>'+(r[5]?'<small style="color:var(--red)">약한 단원 → 더 많이</small>':'<small>정답률 기준 배정</small>')+'</div><span class="pc" style="color:'+(r[3]<70?'var(--red)':r[3]<80?'#9A6200':'var(--mat)')+'">'+r[3]+'%</span><span class="cn">'+r[4]+'문항</span></div>'}).join('');
+  document.getElementById('exKpi').innerHTML='<div><b>'+tot+'</b><small>할 일</small></div><div><b>'+n+'</b><small>배정 문제</small></div><div><b>'+dn+'</b><small>완료</small></div>';
+}
+function playEP(i,j){var x=EP[i][j];var d=12-i;openPlay(x,(d===12?'오늘':'D-'+d+' · '+EPD[i][0])+' · 시험 대비 자동 배정')}
+function exAuto(base){
+  buildEP(base);fillExam(base==='range'?'자동 배정':'코치 담음');renderEP();
+}
+function exUp(inp){if(!inp.files[0])return;var nm=inp.files[0].name;
+  go('exam');var p=document.getElementById('parse');p.classList.add('on');document.getElementById('parseT').textContent='「'+nm+'」 읽는 중… 과목·단원·쪽수를 찾고 있어요';
+  setTimeout(function(){document.getElementById('parseT').textContent='단원 코드로 바꾸고 내 정답률과 맞춰 문제를 고르는 중…'},800);
+  setTimeout(function(){p.classList.remove('on');exRange=true;
+    W.forEach(function(a){for(var k=a.length-1;k>=0;k--)if(a[k].by)a.splice(k,1)});exFilled=false;
+    exAuto('range');renderCal();renderRng();
+    document.getElementById('exState').textContent='범위표 등록 (12/3) · 대비 계획표 13일 · 문제 50문항 자동 배정 · 이번 주 계획표에도 들어감';
+    coachSay('기말 범위표 읽었어 — <b>대비 계획표를 세우고 문제 50문항을 자동 배정</b>했어. 수학 그래프(60%)부터야.');
+    toast('범위표 읽음 → 기말 대비 계획표 + 문제 50문항 자동 배정')},1700)}
+function renderRng(){
+  document.getElementById('rngT').textContent=exChanged?'12/3 변경 반영':'12/3 등록';
+  var R=[['k','국어','3. 설득하는 글 (논설문 읽기·쓰기)','교과서 76~118쪽'],['m','수학',exChanged?'Ⅲ. 일차함수 ~ Ⅳ. 일차함수와 일차방정식 전체':'Ⅲ. 일차함수 ~ Ⅳ-1. 일차함수와 일차방정식','교과서 112~'+(exChanged?'170':'158')+'쪽'],['e','영어','Lesson 5 ~ 7 + 부교재 3~5','본문·대화문']];
+  document.getElementById('rng').innerHTML=R.map(function(r,i){return '<div class="row"><span class="chip '+r[0]+'">'+r[1]+'</span><div class="tt"><b style="white-space:normal">'+r[2]+(exChanged&&i===1?' <span class="chip red">확대</span>':'')+'</b><small>'+r[3]+'</small></div></div>'}).join('');
+}
+function exChange(){if(!exRange){toast('먼저 범위표를 올려 주세요 — 변경 공지는 그 다음에 감지돼요');return}
+  exChanged=true;renderRng();EP[8].push(mkI('qz','수학 Ⅳ-2 추가 범위','문제 4','mex'));EP[8][EP[8].length-1].nw=1;AQ.push(['m','수학','Ⅳ-2 연립방정식의 해와 그래프 (추가)',0,6,1]);AQ[AQ.length-1][3]='—';renderEP();
+  document.getElementById('exState').textContent='범위 변경 반영 (12/3 학교 공지) · 수학 Ⅳ단원 전체로 확대 · 계획표 다시 세움';
+  toast('학교가 수학 범위를 넓혔어요 — 추가 단원 6문항을 배정하고 계획표를 다시 세웠어요')}
+/* 블록 실행 */
+var curBlk=null;
+function playBlock(d,i){
+  var x=W[d][i];
+  if(x.t==='su'){go('su');return}
+  if(x.t==='note'){go('note');return}
+  if(x.t==='live'){if(x.dn){preview(x.s.split(' ')[0]==='긴'?'윤슬 쌤':'도윤 쌤',x.s)}else{remind(document.getElementById('remindBtn'))}return}
+  openPlay(x,DAYS[d]+'요일 · '+(x.by?x.by:'계획표'));
+}
+function openPlay(x,src){
+  curBlk=x;
+  if(x.dn){toast('이미 끝낸 할 일이에요 — 기록은 코치와 엄마에게 갔어요');return}
+  document.getElementById('plSrc').textContent=src;
+  document.getElementById('plT').textContent=x.b+' — '+x.s;
+  ['plCk','plQz','plOx'].forEach(function(id){document.getElementById(id).style.display='none'});
+  if(x.t==='ck'){document.getElementById('plCk').style.display='block';ckStart(x.set)}
+  if(x.t==='qz'){document.getElementById('plQz').style.display='block';qzStart(x.set)}
+  if(x.t==='ox'){document.getElementById('plOx').style.display='block';oxRender()}
+  openM('mPlay');
+}
+function blkDone(msg){if(curBlk){curBlk.dn=1;if(curBlk.tw)curBlk.tw.dn=1;if(curBlk.te)curBlk.te.dn=1;renderW();renderEP()}toast(msg)}
+/* 개념 체크 (말해보카식) */
+var CKS={
+ live:[
+ {sj:'k',src:'국어 · 긴 글 해부학 ③',pre:'글쓴이의 주장을 뒷받침하는 문단을',ans:['근거'],post:'(이)라고 한다.',lang:'ko-KR',say:'글쓴이의 주장을 뒷받침하는 문단을 근거라고 한다.'},
+ {sj:'k',src:'국어 · 긴 글 해부학 ③',pre:'"물론 ~도 중요하다"는 상대 입장을 먼저 인정하는',ans:['반론'],post:'의 신호어다.',lang:'ko-KR',say:'물론 ~도 중요하다는 상대 입장을 먼저 인정하는 반론의 신호어다.'},
+ {sj:'k',src:'국어 · 긴 글 해부학 ③',pre:'반대 의견을 다시 꺾어 내 주장을 세게 만드는 문단은',ans:['재반박'],post:'이다.',lang:'ko-KR',say:'반대 의견을 다시 꺾어 내 주장을 세게 만드는 문단은 재반박이다.'},
+ {sj:'k',src:'국어 · 긴 글 해부학 ③',pre:'경험보다 조사·통계가 근거의',ans:['타당성'],post:'을 높인다.',lang:'ko-KR',say:'경험보다 조사 통계가 근거의 타당성을 높인다.'},
+ {sj:'e',src:'영어 · 문장 뼈대로 읽기 ④',pre:'I want',ans:['to'],post:'be a doctor.',lang:'en-US',say:'I want to be a doctor.'}],
+ mat:[
+ {sj:'m',src:'수학 · 함수의 눈',pre:'x가 정해지면 y가 딱 하나 정해지는 관계를',ans:['함수'],post:'(이)라고 한다.',lang:'ko-KR',say:'x가 정해지면 y가 딱 하나 정해지는 관계를 함수라고 한다.'},
+ {sj:'m',src:'수학 · 함수의 눈',pre:'y = ax + b 에서 a를',ans:['기울기'],post:'(이)라고 한다.',lang:'ko-KR',say:'y는 ax 더하기 b에서 a를 기울기라고 한다.'},
+ {sj:'m',src:'수학 · 함수의 눈',pre:'y = ax + b 에서 b를',ans:['y절편','와이절편'],post:'(이)라고 한다.',lang:'ko-KR',say:'y는 ax 더하기 b에서 b를 y절편이라고 한다.'},
+ {sj:'m',src:'수학 · 함수의 눈',pre:'기울기가 양수면 그래프는 오른쪽',ans:['위'],post:'로 올라간다.',lang:'ko-KR',say:'기울기가 양수면 그래프는 오른쪽 위로 올라간다.'},
+ {sj:'m',src:'수학 · 함수의 눈',pre:'y = 2x + 1 에서 x가 1 늘면 y는',ans:['2'],post:'늘어난다.',lang:'ko-KR',say:'y는 2x 더하기 1에서 x가 1 늘면 y는 2 늘어난다.'}],
+ kex:[
+ {sj:'k',src:'기말 범위 · 국어 3. 설득하는 글',pre:'논설문에서 글쓴이가 내세우는 생각을',ans:['주장'],post:'(이)라고 한다.',lang:'ko-KR',say:'논설문에서 글쓴이가 내세우는 생각을 주장이라고 한다.'},
+ {sj:'k',src:'기말 범위 · 국어 3. 설득하는 글',pre:'주장을 뒷받침하는 이유와 자료를',ans:['근거'],post:'(이)라고 한다.',lang:'ko-KR',say:'주장을 뒷받침하는 이유와 자료를 근거라고 한다.'},
+ {sj:'k',src:'기말 범위 · 국어 3. 설득하는 글',pre:'상대의 입장을 먼저 인정하는 문단은',ans:['반론'],post:'이다.',lang:'ko-KR',say:'상대의 입장을 먼저 인정하는 문단은 반론이다.'},
+ {sj:'k',src:'기말 범위 · 국어 3. 설득하는 글',pre:'근거가 주장을 잘 뒷받침하는지 따지는 기준은',ans:['타당성'],post:'이다.',lang:'ko-KR',say:'근거가 주장을 잘 뒷받침하는지 따지는 기준은 타당성이다.'},
+ {sj:'k',src:'기말 범위 · 국어 3. 설득하는 글',pre:'글의 처음·중간·끝 중 주장을 다시 강조하는 부분은',ans:['끝'],post:'이다.',lang:'ko-KR',say:'글의 처음 중간 끝 중 주장을 다시 강조하는 부분은 끝이다.'}],
+ eex:[
+ {sj:'e',src:'기말 범위 · 영어 Lesson 5',pre:'I have',ans:['already'],post:'finished my homework.',lang:'en-US',say:'I have already finished my homework.'},
+ {sj:'e',src:'기말 범위 · 영어 Lesson 5',pre:'She',ans:['has'],post:'been to Jeju twice.',lang:'en-US',say:'She has been to Jeju twice.'},
+ {sj:'e',src:'기말 범위 · 영어 Lesson 6',pre:'It is important',ans:['to'],post:'study every day.',lang:'en-US',say:'It is important to study every day.'},
+ {sj:'e',src:'기말 범위 · 영어 Lesson 6',pre:'I want something',ans:['to'],post:'drink.',lang:'en-US',say:'I want something to drink.'},
+ {sj:'e',src:'기말 범위 · 영어 Lesson 7',pre:'This is the book',ans:['which','that'],post:'I bought yesterday.',lang:'en-US',say:'This is the book which I bought yesterday.'}]
+};
+var CK=CKS.live,ck={i:0,res:[],tries:0,rec:false};
+function ckStart(set){CK=CKS[set]||CKS.live;ck={i:0,res:[],tries:0,rec:false};ckRender()}
+function ckRender(){
+  var c=CK[ck.i];
+  document.getElementById('ckPg').innerHTML=CK.map(function(_,j){return '<i class="'+(j<ck.i?'d':j===ck.i?'c':'')+'"></i>'}).join('');
+  document.getElementById('ckSrc').innerHTML='<span class="chip '+c.sj+'">'+(c.sj==='k'?'국어':c.sj==='m'?'수학':'영어')+'</span>'+c.src+' · '+(ck.i+1)+'/'+CK.length;
+  document.getElementById('ckSen').innerHTML=c.pre+' <input id="ckIn" autocomplete="off" aria-label="빈칸" onkeydown="if(event.key===\'Enter\')ckCheck()"> '+c.post;
+  document.getElementById('ckHint').innerHTML='빈칸에 직접 써요 · 보기는 없어요';
+  document.getElementById('ckActs').style.display='flex';
+  document.getElementById('say').classList.remove('on');document.getElementById('score').classList.remove('on');
+  document.getElementById('ckNext').disabled=true;ck.tries=0;
+  setTimeout(function(){var x=document.getElementById('ckIn');if(x)x.focus()},80);
+}
+function ckHintShow(){var c=CK[ck.i];document.getElementById('ckHint').innerHTML='힌트: <b>'+c.ans[0][0]+'</b>'+(c.ans[0].length>1?'○'.repeat(c.ans[0].length-1):'')+' · '+c.ans[0].length+'글자'}
+function norm(v){return v.replace(/\s/g,'').toLowerCase()}
+function ckCheck(){
+  var c=CK[ck.i],inp=document.getElementById('ckIn'),v=norm(inp.value);
+  if(!v){toast('빈칸을 채워 주세요');inp.focus();return}
+  ck.tries++;
+  if(c.ans.map(norm).indexOf(v)>=0){
+    inp.className='ok';inp.readOnly=true;
+    document.getElementById('ckHint').innerHTML=ck.tries===1?'<span style="color:var(--mat);font-weight:800">정답! 한 번에 맞혔어요</span>':'<span style="color:var(--mat);font-weight:800">정답 — 두 번째라 내일 한 번 더 나와요</span>';
+    document.getElementById('ckActs').style.display='none';document.getElementById('say').classList.add('on');ckSpeak();
+  }else{
+    inp.className='no';setTimeout(function(){inp.className=''},400);
+    document.getElementById('ckHint').innerHTML=ck.tries>=2?'정답은 <b>'+c.ans[0]+'</b> — 써 보고 넘어가요 (내일 다시 나와요)':'<b>아쉬워요</b> · 라이브 판서를 떠올려 봐요';
+    inp.select();
+  }
+}
+function ckSpeak(){var t=CK[ck.i].say;try{var u=new SpeechSynthesisUtterance(t);u.lang=CK[ck.i].lang;u.rate=.92;speechSynthesis.cancel();speechSynthesis.speak(u);toast('▶ 쌤 발음: "'+t+'"')}catch(_){toast('▶ "'+t+'" (이 기기는 음성 재생을 지원하지 않아요)')}}
+var wvT,recT,mrec;
+(function(){var h='';for(var i=0;i<28;i++)h+='<i></i>';document.getElementById('wv').innerHTML=h})();
+function wave(on){clearInterval(wvT);var bars=document.querySelectorAll('#wv i');if(!on){bars.forEach(function(b){b.style.height='20%'});return}wvT=setInterval(function(){bars.forEach(function(b){b.style.height=(15+Math.random()*85)+'%'})},110)}
+function ckRec(){
+  var mic=document.getElementById('mic');if(ck.rec){ckStop();return}
+  ck.rec=true;mic.classList.add('rec');mic.textContent='■';document.getElementById('micT').textContent='듣는 중… 다 읽으면 한 번 더 눌러요';wave(true);ck.real=false;
+  try{navigator.mediaDevices.getUserMedia({audio:true}).then(function(st){ck.real=true;mrec=new MediaRecorder(st);mrec.onstop=function(){st.getTracks().forEach(function(t){t.stop()})};mrec.start()}).catch(function(){ck.real=false})}catch(_){}
+  recT=setTimeout(ckStop,6000);
+}
+function ckStop(){
+  if(!ck.rec)return;ck.rec=false;clearTimeout(recT);wave(false);
+  var mic=document.getElementById('mic');mic.classList.remove('rec');mic.textContent='🎙';
+  try{if(mrec&&mrec.state==='recording')mrec.stop()}catch(_){}
+  var acc=78+Math.round(Math.random()*20),spd=75+Math.round(Math.random()*22),cl=80+Math.round(Math.random()*18),sc=Math.round((acc*2+spd+cl)/4);
+  document.getElementById('scN').innerHTML=sc+'<small>점</small>';
+  document.getElementById('scB').innerHTML=[['정확도',acc],['속도',spd],['또렷함',cl]].map(function(x){return '<div><span>'+x[0]+'</span><div class="bar"><i style="width:'+x[1]+'%"></i></div>'+x[1]+'</div>'}).join('');
+  document.getElementById('scDemo').textContent=ck.real?'녹음한 목소리로 채점했어요 · 70점 아래면 내일 다시 나와요':'시연 화면 — 마이크가 없어서 점수는 예시예요 · 실제로는 녹음한 목소리로 채점';
+  document.getElementById('micT').textContent='다시 하려면 🎙 한 번 더';
+  document.getElementById('score').classList.add('on');document.getElementById('ckNext').disabled=false;
+  ck.cur={sc:sc,first:ck.tries===1};
+}
+function ckNext(){
+  ck.res.push({sc:ck.cur?ck.cur.sc:0,first:ck.cur?ck.cur.first:false});ck.cur=null;
+  if(ck.i<CK.length-1){ck.i++;ckRender();return}
+  var avg=Math.round(ck.res.reduce(function(a,r){return a+r.sc},0)/ck.res.length),first=ck.res.filter(function(r){return r.first}).length;
+  document.getElementById('ckPg').innerHTML=CK.map(function(){return '<i class="d"></i>'}).join('');
+  document.getElementById('ckSrc').innerHTML='';document.getElementById('say').classList.remove('on');document.getElementById('ckActs').style.display='none';document.getElementById('ckHint').innerHTML='';
+  document.getElementById('ckSen').innerHTML='<div class="done5"><div class="big">'+CK.length+'/'+CK.length+'</div><div style="font-size:16px;color:var(--ink2);font-weight:700">한 번에 맞힘 '+first+'개 · 말하기 평균 '+avg+'점</div><div style="display:flex;gap:8px;justify-content:center;margin-top:16px"><button class="btn pri" onclick="closeM(\'mPlay\')">계획표로 돌아가기</button></div></div>';
+  blkDone('개념 체크 완료 — 틀렸거나 70점 아래 문장은 내일 계획표에 다시 들어가요');
+}
+/* 문제 풀이 (계획표 블록에 맞춰 제공) */
+var QZS={
+ after:[
+ {s:'국어',q:'다음 중 "반론"에 해당하는 문장은?',o:['SNS 사용 시간은 제한해야 한다.','하루 평균 3시간 이상 사용한다는 조사가 있다.','물론 스스로 조절할 권리도 중요하다.','그러나 실제로는 조절이 어렵다.'],a:2,e:'"물론 ~도 중요하다"는 상대 입장을 먼저 인정하는 신호어 — 반론이에요. ④는 그걸 다시 꺾는 재반박.'},
+ {s:'국어',q:'논설문 근거로 가장 타당한 것은?',o:['내 친구도 SNS를 많이 한다.','청소년 수면 시간 조사 결과','SNS는 재미있다.','요즘 다들 그렇다.'],a:1,e:'경험·느낌보다 조사·통계가 근거의 타당성을 채워요 — 수행 논설문 채점 기준과 같아요.'},
+ {s:'수학',q:'다음 중 y가 x의 함수가 아닌 것은?',o:['y = 2x + 1','x=1일 때 y=3 또는 y=4','y = x²','y = 5'],a:1,e:'x 하나에 y가 둘 — 함수가 아니에요. y=5처럼 늘 같은 값도 함수예요.'},
+ {s:'수학',q:'y = 2x + 1에서 x가 1 늘면 y는?',o:['1 늘어난다','2 늘어난다','3 늘어난다','변하지 않는다'],a:1,e:'기울기 2 = x가 1 늘 때 y가 2 늘어난다는 뜻이에요.'}],
+ mex:[
+ {s:'수학 · 기말 범위',q:'y = -3x + 2의 그래프에서 y절편은?',o:['-3','2','3','-2'],a:1,e:'y = ax + b에서 b가 y절편 — 2예요.'},
+ {s:'수학 · 기말 범위',q:'두 점 (0, 1), (2, 5)를 지나는 직선의 기울기는?',o:['1','2','3','4'],a:1,e:'(5−1)÷(2−0) = 2. y 증가량 ÷ x 증가량.'},
+ {s:'수학 · 기말 범위',q:'y = 2x의 그래프를 y축 방향으로 -3만큼 평행이동한 식은?',o:['y = 2x + 3','y = 2x - 3','y = -x + 2','y = 2(x - 3)'],a:1,e:'y축 방향 평행이동은 b에 더해요 — y = 2x − 3.'},
+ {s:'수학 · 기말 범위',q:'기울기가 음수인 일차함수의 그래프는?',o:['오른쪽 위로 올라간다','오른쪽 아래로 내려간다','x축과 평행하다','원점을 꼭 지난다'],a:1,e:'기울기가 음수면 x가 늘 때 y가 줄어요 — 오른쪽 아래.'}],
+ eex:[
+ {s:'영어 · 기말 범위',q:'빈칸에 알맞은 것은? "I ___ never seen snow."',o:['am','have','was','do'],a:1,e:'현재완료 have + p.p. — "본 적이 없다".'},
+ {s:'영어 · 기말 범위',q:'밑줄 친 to부정사의 쓰임이 다른 것은?',o:['I want to swim.','It is fun to read.','I need a pen to write with.','She hopes to win.'],a:2,e:'③만 명사(a pen)를 꾸미는 형용사적 용법이에요.'},
+ {s:'영어 · 기말 범위',q:'빈칸에 들어갈 관계대명사는? "The boy ___ is singing is my brother."',o:['which','who','what','whose'],a:1,e:'선행사가 사람(the boy)이고 주격 — who.'}]
+};
+var QZ=QZS.after,qzR={};
+function qzStart(set){QZ=QZS[set]||QZS.after;qzR={};qzRender()}
+function qzRender(){
+  document.getElementById('qzSc').textContent='0/'+QZ.length;
+  document.getElementById('qz').innerHTML=QZ.map(function(q,i){return '<div class="qz" id="qz'+i+'"><div class="q"><small>'+(i+1)+' · '+q.s+'</small>'+q.q+'</div><div class="ops">'+q.o.map(function(o,j){return '<button onclick="qzPick('+i+','+j+',this)">'+'①②③④'[j]+' '+o+'</button>'}).join('')+'</div><div class="why" id="why'+i+'"><input placeholder="왜 틀렸는지 한 줄 (써야 해설이 열려요)" id="wyIn'+i+'"><button class="btn soft sm" onclick="qzWhy('+i+')">해설 보기</button></div><div class="exp" id="exp'+i+'">'+q.e+'</div></div>'}).join('');
+}
+var OX=[];
+function qzPick(i,j,b){
+  if(qzR[i]!==undefined){toast('1차 시도는 한 번만이에요 — 해설을 보고 복습해요');return}
+  var q=QZ[i],ok=j===q.a;qzR[i]=ok;if(!ok)OX.push(q);
+  var bs=document.querySelectorAll('#qz'+i+' .ops button');b.classList.add(ok?'ok':'no');
+  if(ok){bs[q.a].classList.add('ok');document.getElementById('exp'+i).classList.add('on')}else{document.getElementById('why'+i).classList.add('on')}
+  var n=Object.keys(qzR).length,c=Object.keys(qzR).filter(function(k){return qzR[k]}).length;
+  document.getElementById('qzSc').textContent=c+'/'+n+(n===QZ.length?' · 1차':'');
+  if(n===QZ.length)blkDone('문제 '+c+'/'+n+' — 틀린 건 주말 오답 정리 블록에 모였어요');
+}
+function qzWhy(i){var v=document.getElementById('wyIn'+i).value.trim();if(!v){toast('왜 틀렸는지 한 줄 써야 해설이 열려요');document.getElementById('wyIn'+i).focus();return}
+  document.getElementById('exp'+i).classList.add('on');document.querySelectorAll('#qz'+i+' .ops button')[QZ[i].a].classList.add('ok');document.getElementById('why'+i).classList.remove('on');toast('오답 이유를 기록했어요 — 코치가 첨삭 때 같이 봐요')}
+function oxRender(){var L=OX.length?OX:[QZS.mex[1],QZS.after[2]];
+  document.getElementById('plOx').innerHTML='<p class="cap2" style="margin-bottom:8px">이번 주 틀린 문제 '+L.length+'개 · 해설을 다시 보고 "이제 알아요"를 눌러요</p>'+L.map(function(q,i){return '<div class="qz"><div class="q"><small>'+q.s+'</small>'+q.q+'</div><div class="exp on">정답 '+'①②③④'[q.a]+' · '+q.e+'</div><button class="btn soft sm" style="margin-top:8px" onclick="this.disabled=true;this.textContent=\'✓ 이제 알아요\'">이제 알아요</button></div>'}).join('')+'<button class="btn pri" style="margin-top:12px" onclick="blkDone(\'오답 정리 완료 — 시험 3일 전 총정리에 다시 나와요\');closeM(\'mPlay\')">오답 정리 끝</button>';
+}
+/* ===== 마이코치 (AI) — 시키면 담아 주고, 수행·시험 계획을 같이 짬 ===== */
+var mcStage=null,mcLastQ='';
+function mcOpen(){document.getElementById('mc').classList.add('on');if(!document.getElementById('mcB').children.length)mcHello();setTimeout(function(){document.getElementById('mcIn').focus()},250)}
+function mcClose(){document.getElementById('mc').classList.remove('on')}
+function mcCmd(q){q=(q||'').trim();if(!q)return;mcOpen();setTimeout(function(){mcAsk(q)},document.getElementById('mcB').children.length?50:900)}
+function mcChips(arr){document.getElementById('mcChips').innerHTML=arr.map(function(c){return '<button onclick="mcAsk(\''+c+'\')">'+c+'</button>'}).join('')}
+function mcAdd(h,who){var b=document.getElementById('mcB'),d=document.createElement('div');d.className='mm '+who;d.innerHTML=h;b.appendChild(d);b.scrollTop=b.scrollHeight;return d}
+function mcSay(h,delay){var t=mcAdd('<span class="typing"><i></i><i></i><i></i></span>','ai');setTimeout(function(){t.innerHTML=h;var b=document.getElementById('mcB');b.scrollTop=b.scrollHeight},delay||650)}
+function esc2(s){return s.replace(/[<>&"']/g,function(c){return{'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&#39;'}[c]})}
+function mcHello(){
+  mcSay('민준아 👋 이번 주 계획표랑 12월 일정 보고 왔어.<br><b>논설문 수정본이 오늘 22:00 마감</b>이고, 기말이 <b>D-12</b>야. 시키면 계획표에 바로 담아 줄게.<div class="src">근거: 수행 첨삭 12/2 · 한빛중 평가계획 · 이번 주 계획표</div>',300);
+  mcChips(['기말 범위 담아줘','오늘 뭐 해야 돼?','논설문 반론 어떻게 써?','수학 어디가 약해?','이번 주 다시 짜줘']);
+}
+function mcAsk(q){mcAdd(esc2(q),'me');mcReply(q)}
+function mcSend(){var i=document.getElementById('mcIn'),v=i.value.trim();if(!v)return;i.value='';mcAsk(v)}
+function addBlk(d,x,lab){x.by=lab||'코치 담음';x.nw=1;W[d].push(x);return x}
+function fillExam(lab){
+  if(!EP){buildEP(exRange?'range':'unit')}
+  var map=[[2,0,0],[3,1,0],[4,2,0],[4,2,1],[5,3,0],[6,4,0]];
+  map.forEach(function(m){var e=EP[m[1]][m[2]];var w=addBlk(m[0],{t:e.t,b:'기말 '+e.b,s:e.s,set:e.set},lab);w.te=e;e.tw=w;e.nw=1});
+  exFilled=true;renderW();renderCal();renderEP();
+}
+function mcReply(q){
+  if(mcStage==='rebut'){mcStage=null;var good=q.length>=8;
+    mcSay(good?'좋아, 그게 <b>반론</b>이야. 이제 그 말을 한 번 인정하고 <b>"하지만 ~"</b>으로 다시 꺾는 한 문장을 네가 써 봐.<br>틀: "물론 <u>(방금 쓴 반대 의견)</u>. 하지만 <u>(조절이 어려운 이유 + 근거)</u>."<div class="acts"><button class="btn pri" onclick="go(\'su\');mcClose()">수행 화면에서 수정본 쓰기</button></div><div class="src">대신 써 주진 않아 — 네 문장이어야 점수가 돼</div>':'조금 더 구체적으로! "청소년도 ___ 할 권리가 있다"처럼 반대쪽 사람이 실제로 할 말을 한 문장으로 써 줘.');
+    if(!good)mcStage='rebut';return}
+  if(/담아|넣어|채워|기말.*(계획|짜)/.test(q)&&!/영어 발표/.test(q)){
+    if(exFilled){mcSay('기말 범위는 이미 이번 주 계획표에 담아 놨어 (초록 「코치 담음」 표시). 다음 주 분량은 월요일 아침에 이어서 넣을게.');return}
+    fillExam('코치 담음');
+    mcSay((exRange?'범위표 기준으로':'범위표가 아직 없어서 <b>학교 평가계획 대단원 기준</b>으로 먼저')+' 기말 공부를 이번 주 계획표에 담았어. <b>약한 단원(수학 그래프)부터</b>.<div class="lst"><div class="it"><b>수</b><div class="tt">기말 수학 · 그래프 범위 문제 4</div></div><div class="it"><b>목</b><div class="tt">기말 국어 · 설득하는 글 핵심 5문장</div></div><div class="it"><b>금</b><div class="tt">기말 영어 · L5~7 문장 5 + 문제 3</div></div><div class="it"><b>토·일</b><div class="tt">오답 정리 · 수학 그래프 2회차</div></div></div>'+(exRange?'':'범위표 사진 올리면 정확한 범위로 다시 맞춰 줄게.')+' 다음 주는 월요일에 이어서, <b>D-3부터는 오답 총정리</b>로 바꿀게.<div class="acts"><button class="btn pri" onclick="mcClose()">계획표 보기</button></div><div class="src">근거: '+(exRange?'범위표 12/3':'한빛중 2학년 평가계획')+' · 문제 풀이 정답률 (그래프 60%)</div>');
+    coachSay('기말 공부를 이번 주 계획표에 담았어 — <b>수학 그래프부터</b>. 초록 「코치 담음」 블록이야.');
+    toast('마이코치가 이번 주 계획표에 기말 할 일 6개를 담았어요');mcChips(['오늘 뭐 해야 돼?','수학 어디가 약해?','이번 주 다시 짜줘']);return}
+  if(/영어 발표/.test(q)){addBlk(5,{t:'su',b:'영어 발표 · 원고 틀',s:'자기소개 5문장'});renderW();mcSay('영어 발표(12/22)는 <b>이번 토요일에 원고 틀</b>부터 넣었어. 다음 주에 녹음 리허설 → 코치 코멘트 순서로 이어서 담을게.');coachSay('영어 발표 원고 틀을 토요일에 담았어.');return}
+  if(/다시 짜|조정|바꿔|미뤄/.test(q)){
+    var moved=W[4].length>1?W[4].pop():null;if(moved){moved.nw=1;W[5].push(moved)}renderW();
+    mcSay(moved?'금요일이 많아 보여서 <b>「'+moved.b+'」를 토요일로</b> 옮겼어. 금요일은 라이브 다음 날이라 개념 체크 위주로 가볍게.':'이번 주는 지금 분량이 딱 맞아. 오늘 수정본만 끝내면 돼.');return}
+  if(/오늘|뭐 해|뭐부터|할 일|할일/.test(q)){
+    var L=W[TODAY].filter(function(x){return !x.dn});
+    mcSay(L.length?'오늘 남은 건 '+L.length+'개 — 마감 가까운 것부터야.<div class="lst">'+L.map(function(x,i){var j=W[TODAY].indexOf(x);return '<div class="it"><b>'+(i+1)+'</b><div class="tt">'+x.b+'<small>'+x.s+'</small></div><button class="btn pri" onclick="mcClose();playBlock('+TODAY+','+j+')">시작</button></div>'}).join('')+'</div><div class="src">근거: 이번 주 계획표 · 수행 마감 12/3 22:00</div>':'오늘 할 일 다 끝났어 👏 김튜터 코치랑 엄마한테 기록이 갔어.');
+    mcChips(['기말 범위 담아줘','논설문 반론 어떻게 써?']);return}
+  if(/반론|논설|수행|재반박/.test(q)){
+    mcSay('코치 첨삭에서 빠진 건 <b>「반론 고려」</b> 하나야 (채점 기준 5개 중 1개).<div class="lst"><div class="it"><b>1</b><div class="tt">반대쪽이 할 말 한 문장<small>"물론 ~도 중요하다"</small></div></div><div class="it"><b>2</b><div class="tt">그걸 다시 꺾는 문장<small>"하지만 ~ 때문에 ~가 필요하다" + 근거</small></div></div><div class="it"><b>3</b><div class="tt">결론 앞, 2문단 뒤에 넣기</div></div></div>먼저 1번 — <b>SNS 제한에 반대하는 사람은 뭐라고 할 것 같아?</b> 한 문장으로 써 줘.<div class="src">근거: 김튜터 코치 첨삭 12/2 · 화요일 라이브 「문단의 역할」</div>');
+    mcStage='rebut';mcChips(['청소년도 스스로 조절할 권리가 있다','모르겠어']);return}
+  if(/모르겠/.test(q)){mcSay('화요일 라이브 판서 「반론」 칸에 쌤이 쓴 말을 네 말투로 바꿔서 한 문장 써 줘.<div class="acts"><button class="btn soft" onclick="go(\'note\');mcClose()">내 필기 다시 보기</button></div>');mcStage='rebut';return}
+  if(/수학|약해|약한|취약/.test(q)){
+    mcSay('기록으로 보면:<div class="lst"><div class="it"><span class="chip red">60%</span><div class="tt">일차함수의 그래프 · 기울기<small>필기 첨삭 「눈금 간격」 지적과 같은 곳</small></div></div><div class="it"><span class="chip sun">74%</span><div class="tt">함수의 뜻 · 함수 아닌 것 고르기</div></div><div class="it"><span class="chip lime">92%</span><div class="tt">일차함수 식 세우기</div></div></div>'+(exFilled?'그래서 계획표에 그래프 문제를 수·일 두 번 넣어 뒀어.':'「기말 범위 담아줘」 하면 그래프부터 계획표에 넣을게.')+'<div class="src">근거: 문제 풀이 1차 시도 기록 · 필기 첨삭 11/28</div>');mcChips(exFilled?['오늘 뭐 해야 돼?']:['기말 범위 담아줘']);return}
+  if(/라이브|방송|특강/.test(q)){mcSay('다음 라이브는 <b>내일 목 21:00 도윤 쌤 「함수의 눈 ③」</b> — 그래프라 기말 범위랑 겹쳐. 듣고 필기 올리면 토 오전에 첨삭 와.<div class="acts"><button class="btn pri" onclick="remind(document.getElementById(\'remindBtn\'))">🔔 알림 받기</button></div>');return}
+  mcLastQ=q;mcSay('이건 내가 정확히 답하기 어려워서 <b>김튜터 코치</b>에게 넘길게. 오늘 저녁 안에 답이 와.<div class="acts"><button class="btn soft" onclick="mcHand(this)">코치에게 넘기기</button></div>');
+}
+function mcHand(b){var q=esc2(mcLastQ);b.disabled=true;b.textContent='✓ 넘김';document.getElementById('qList').insertAdjacentHTML('beforeend','<div class="cmt" style="cursor:default"><div class="n" style="background:var(--ind)">AI</div><div><p style="color:var(--ink)">'+q+'</p><p class="cap2">마이코치가 넘김 · 코치 확인 전</p></div></div>');toast('김튜터 코치에게 넘겼어요 — 「코치에게 묻기」에서 답을 볼 수 있어요')}
+renderW();renderCal();renderEP();
+/* 쉘에서 특정 페이지로 */
+window.addEventListener('message',function(e){if(e.data&&e.data.page)go(e.data.page)});
+</script>
+</body></html>

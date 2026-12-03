@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>아라 2.0 — 구조</title>
+<link rel="stylesheet" href="app.css">
+<style>
+.wrap{max-width:1120px;margin:0 auto;padding:30px 28px 70px}
+.hero{border-radius:24px;background:linear-gradient(135deg,#20233F,#3A3D8F);color:#fff;padding:30px 32px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:end}
+.hero small{font-size:12px;font-weight:800;color:var(--lime);letter-spacing:.04em}
+.hero h1{font-size:32px;font-weight:900;letter-spacing:-.05em;line-height:1.25;margin:8px 0}
+.hero p{font-size:14px;opacity:.78;line-height:1.6}
+.hero .tag{display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+.hero .tag span{background:rgba(255,255,255,.1);border-radius:99px;padding:6px 12px;font-size:12px;font-weight:800}
+.sec{margin-top:26px}
+.sec h2{font-size:18px;font-weight:800;letter-spacing:-.04em;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.sec h2 i{font-style:normal;width:26px;height:26px;border-radius:8px;background:var(--ind);color:#fff;display:grid;place-items:center;font-size:12px}
+.pill4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.pill4 .card b{display:block;font-size:15px;font-weight:800;margin:8px 0 4px}
+.pill4 .card p{font-size:13px;color:var(--ink2);line-height:1.6}
+.age{display:grid;grid-template-columns:1fr 1fr 1fr 1.1fr;gap:0;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+.age div{padding:16px;background:#fff;border-left:1px solid var(--line)}
+.age div:first-child{border-left:0}
+.age small{font-size:11.5px;font-weight:800;color:var(--ink3)}
+.age b{display:block;font-size:20px;font-weight:900;letter-spacing:-.04em;margin:4px 0}
+.age p{font-size:12.5px;color:var(--ink2)}
+.age .x{background:repeating-linear-gradient(135deg,#F5F6FA 0 10px,#EEF0F6 10px 20px)}
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;align-items:stretch}
+.flow .st{border-radius:14px;background:#fff;border:1px solid var(--line);padding:14px;position:relative}
+.flow .st:not(:last-child):after{content:"→";position:absolute;right:-13px;top:50%;transform:translateY(-50%);font-weight:900;color:var(--ind);z-index:1}
+.flow .st small{font-size:11px;font-weight:800;color:var(--ind)}
+.flow .st b{display:block;font-size:14px;font-weight:800;margin:4px 0}
+.flow .st p{font-size:12px;color:var(--ink2);line-height:1.55}
+table{width:100%;border-collapse:collapse;font-size:13px;background:#fff;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+th,td{padding:12px 14px;border-bottom:1px solid var(--line2);text-align:left;vertical-align:top}
+th{background:var(--line2);font-size:12px;color:var(--ink2);font-weight:800}
+td:first-child{font-weight:800;width:150px}
+.open{border-radius:16px;border:1px dashed var(--faint);padding:16px 18px;background:#fff}
+.open li{font-size:13px;color:var(--ink2);margin:4px 0 4px 18px;line-height:1.6}
+@media (max-width:760px){.wrap{padding:16px 14px 40px}.hero{grid-template-columns:1fr;padding:22px}.hero h1{font-size:25px}.hero .tag{align-items:flex-start;flex-direction:row;flex-wrap:wrap}.pill4{grid-template-columns:1fr 1fr}.age{grid-template-columns:1fr 1fr}.age div:nth-child(3){border-left:0}.age div{border-top:1px solid var(--line)}.flow{grid-template-columns:1fr}.flow .st:not(:last-child):after{content:"↓";right:auto;left:50%;top:auto;bottom:-15px;transform:translateX(-50%)}.tw{overflow-x:auto}table{min-width:600px}}
+</style></head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <div><small>PROJECT 신세계 · 아라 2.0</small><h1>쌤이 브랜드인 송출형 라이브,<br>본체는 수행·필기 첨삭</h1><p>쌤이 준비한 시리즈를 정해진 시간에만 송출하고 — 코치가 그 뒤의 필기와 수행평가를 한 명씩 빨간 펜으로 챙긴다.</p></div>
+    <div class="tag"><span>초1 ~ 중3</span><span>주 1~2회 고정</span><span>동시 100 ~ 1,000+</span><span>고등은 쌤이다</span></div>
+  </div>
+
+  <div class="sec"><h2><i>1</i>무엇을 파나</h2>
+    <div class="pill4">
+      <div class="card"><span class="chip dark">라이브</span><b>송출형 · 쌤 채널</b><p>쌤이 준비한 시리즈를 정해진 시간에만. 학생은 채팅·투표·질문만. 국어·수학 기반 + 영어.</p></div>
+      <div class="card"><span class="chip ind">본체 ①</span><b>학습 관리 계획표</b><p>월~금 계획표 + 이번 달 수행·시험 일정 추적. 개념 체크(말하기)·문제 풀이·오답 정리가 계획표 안에서 돌아감.</p></div>
+      <div class="card"><span class="chip lime">본체 ②</span><b>마이코치 (AI)</b><p>"기말 범위 담아줘" 하면 계획표에 담아 줌. 수행 도와주고, 시험 계획 짜고, 오늘 할 일을 알려 줌. 코치·운영진도 같은 엔진에 시킴.</p></div>
+      <div class="card"><span class="chip sun">본체 ③</span><b>수행·필기 첨삭</b><p>공지 감지 → 역산 플랜 → 초안 → 코치 첨삭 → 제출. 노트 사진 → 다음 날 오전 빨간 펜.</p></div>
+    </div>
+  </div>
+
+  <div class="sec"><h2><i>2</i>누구에게 · 얼마나</h2>
+    <div class="age">
+      <div><small>초등 저학년 (초1~3)</small><b>30분</b><p>읽기·말하기 · 수 감각 · 주 1회 중심</p></div>
+      <div><small>초등 고학년 (초4~6)</small><b>40분</b><p>독서 논술 · 개념수학 · 주 1~2회</p></div>
+      <div><small>중등 (중1~3)</small><b>60분</b><p>문해력 · 개념수학 · 수학 논술 · 21:00대</p></div>
+      <div class="x"><small>고등</small><b>상품 없음</b><p>중3 상위·중상위권, 예비 고1 → 쌤이다(1:1 과외)로 연결</p></div>
+    </div>
+  </div>
+
+  <div class="sec"><h2><i>3</i>한 주가 도는 방식 (중등 예)</h2>
+    <div class="flow">
+      <div class="st"><small>화 21:00</small><b>라이브 시청</b><p>입장 = 출석 자동. 채팅·투표 기록이 남음</p></div>
+      <div class="st"><small>화 밤</small><b>필기 사진 올리기</b><p>한 수업에 한 장</p></div>
+      <div class="st"><small>수 오전</small><b>코치 첨삭</b><p>AI 1차 표시 → 코치가 고쳐서 발송</p></div>
+      <div class="st"><small>수행 공지 감지 시</small><b>1주 역산 플랜</b><p>초안 → 첨삭 → 수정본 → 제출</p></div>
+      <div class="st"><small>시키면</small><b>마이코치가 담기</b><p>기말 범위·수행 단계를 계획표에 · 학부모 알림톡</p></div>
+    </div>
+  </div>
+
+  <div class="sec"><h2><i>4</i>사람의 역할</h2>
+    <div class="tw"><table><thead><tr><th>역할</th><th>하는 일</th><th>안 하는 일</th></tr></thead><tbody>
+      <tr><td>라이브 쌤</td><td>시리즈 기획·송출, 판서, 쌤 픽 질문 답변 — 쌤 이름이 곧 브랜드</td><td>개별 첨삭, 학부모 상담</td></tr>
+      <tr><td>코치 (어드민 튜터)</td><td>필기·수행 첨삭, 수행 공지 플랜 배포, 채팅 관리·질문 고르기, 출석 관리, 쌤이다 전환</td><td>교과 진도 수업</td></tr>
+      <tr><td>마이코치 (AI 엔진)</td><td>계획표 담기·재조정, 수행 도움(대신 써 주지 않음), 시험 계획, 오늘 할 일 안내, 학교 평가계획 감지, 첨삭 1차 표시</td><td>최종 코멘트 (사람이 보냄)</td></tr>
+    </tbody></table></div>
+  </div>
+
+  <div class="sec"><h2><i>5</i>아직 정할 것</h2>
+    <div class="open"><ul>
+      <li>가격 — 라이브 신청 수(주 1·2회)와 첨삭 포함 범위를 어떻게 나눌지</li>
+      <li>송출 플랫폼 — 자체 송출 vs 외부(유튜브 일부공개 등) 임베드, 동시 1,000명 기준 비용</li>
+      <li>코치 1인당 담당 수와 첨삭 마감 기준 (시안은 120명 · 업로드 다음 날 오전)</li>
+      <li>쌤 섭외·정산 — 쌤 브랜드 노출과 구독 수를 정산에 반영할지</li>
+      <li>쌤이다 전환 기준 — 시안 기준 3개는 예시</li>
+    </ul></div>
+  </div>
+</div>
+</body></html>

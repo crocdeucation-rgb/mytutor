@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>아라 2.0 — 라이브 송출</title>
+<link rel="stylesheet" href="app.css">
+<style>
+body{background:#0F1122;color:#E9EAF5}
+.lv{display:grid;grid-template-columns:minmax(0,1fr) 360px;height:100vh}
+.stage{display:flex;flex-direction:column;min-width:0;overflow:auto}
+.top{display:flex;align-items:center;gap:10px;padding:14px 20px;border-bottom:1px solid rgba(255,255,255,.07)}
+.top .mk{width:30px;height:30px;border-radius:9px;background:var(--lime);color:var(--ind-d);display:grid;place-items:center;font-weight:900;font-size:11px}
+.top b{font-size:14px;display:block;line-height:1.2}.top small{font-size:11.5px;color:#8E92B5;display:block}
+.top .demo{margin-left:auto;font-size:11px;font-weight:800;color:#8E92B5;border:1px solid rgba(255,255,255,.12);padding:4px 9px;border-radius:99px}
+.player{position:relative;margin:16px 20px 0;border-radius:16px;overflow:hidden;background:#15182E;aspect-ratio:16/9;box-shadow:0 20px 50px -20px rgba(0,0,0,.6)}
+.player svg{position:absolute;inset:0;width:100%;height:100%}
+.ov{position:absolute;display:flex;align-items:center;gap:6px}
+.ov.tl{left:14px;top:14px}.ov.tr{right:14px;top:14px}.ov.bl{left:14px;bottom:14px}
+.pill{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 11px;border-radius:99px;font-size:12px;font-weight:800;background:rgba(10,12,28,.66);backdrop-filter:blur(6px);color:#fff}
+.pill.red{background:#FF3B3B}
+.cam{position:absolute;right:14px;bottom:14px;width:19%;aspect-ratio:4/3;border-radius:12px;background:linear-gradient(160deg,#F2777B,#C93B40);border:2px solid rgba(255,255,255,.75);overflow:hidden}
+.cam .ini{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);width:42%;aspect-ratio:1;border-radius:50%;background:#fff;color:#E5484D;display:grid;place-items:center;font-weight:900;font-size:clamp(14px,2.2vw,30px);box-shadow:0 6px 16px -6px rgba(0,0,0,.35)}
+.cam .wave{position:absolute;bottom:9%;left:50%;transform:translateX(-50%);display:flex;gap:3px;align-items:flex-end;height:16%}
+.cam .wave i{width:4px;border-radius:2px;background:#fff;opacity:.9;animation:wv 1s infinite ease-in-out}
+.cam .wave i:nth-child(2){animation-delay:.15s}.cam .wave i:nth-child(3){animation-delay:.3s}.cam .wave i:nth-child(4){animation-delay:.45s}.cam .wave i:nth-child(5){animation-delay:.6s}
+@keyframes wv{0%,100%{height:25%}50%{height:100%}}
+.cam .nm{position:absolute;left:6px;top:6px;font-size:10px;font-weight:800;background:rgba(0,0,0,.45);color:#fff;padding:2px 6px;border-radius:6px}
+.poll{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.96);width:min(440px,84%);background:#fff;color:var(--ink);border-radius:16px;padding:18px;box-shadow:0 30px 60px -20px rgba(0,0,0,.7);opacity:0;pointer-events:none;transition:.25s}
+.poll.on{opacity:1;transform:translate(-50%,-50%);pointer-events:auto}
+.pclose{position:absolute;right:12px;top:12px;width:30px;height:30px;border-radius:9px;background:var(--line2);font-weight:800;color:var(--ink2)}
+.poll h4{font-size:15px;font-weight:800;margin:6px 0 12px;letter-spacing:-.03em}
+.poll .op{display:block;width:100%;text-align:left;border:1px solid var(--line);border-radius:11px;padding:10px 12px;margin-top:7px;font-size:13.5px;font-weight:700;position:relative;overflow:hidden;background:#fff}
+.poll .op i{position:absolute;left:0;top:0;bottom:0;background:var(--ind-s);width:0;transition:width .6s}
+.poll .op span{position:relative}.poll .op em{position:relative;float:right;font-style:normal;color:var(--ind);font-weight:900}
+.poll .op.me{border-color:var(--ind)}
+.poll .op.ok{border-color:var(--mat)}.poll .op.ok i{background:var(--mat-s)}
+.meta{padding:16px 20px 24px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:start}
+.meta h1{font-size:20px;font-weight:800;letter-spacing:-.04em;color:#fff}
+.meta .sub{font-size:12.5px;color:#8E92B5;margin-top:4px}
+.ch{display:flex;align-items:center;gap:12px;margin-top:14px}
+.ch .av{width:44px;height:44px;background:#E5484D;color:#fff;font-size:15px}
+.ch b{font-size:14.5px;color:#fff}.ch small{display:block;font-size:12px;color:#8E92B5}
+.eps{margin:0 20px 30px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.ep{border-radius:12px;background:#181B33;border:1px solid rgba(255,255,255,.06);padding:12px;text-align:left;color:#C9CBE0}
+.ep b{display:block;font-size:13px;color:#fff;margin-top:4px}.ep small{font-size:11px;color:#8E92B5}
+.ep.now{border-color:var(--lime)}
+.chat{border-left:1px solid rgba(255,255,255,.07);background:#14162A;display:flex;flex-direction:column;min-height:0}
+.chat .hd{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid rgba(255,255,255,.07)}
+.chat .hd b{font-size:14px}
+.pin{margin:12px 12px 0;border-radius:12px;background:linear-gradient(135deg,#2E3176,#3A3D8F);padding:11px 12px;font-size:12.5px;line-height:1.5}
+.pin small{display:block;font-size:10.5px;font-weight:800;color:var(--lime);margin-bottom:2px}
+.msgs{flex:1;overflow-y:auto;padding:10px 14px;display:flex;flex-direction:column;gap:7px;min-height:0}
+.msg{font-size:13px;line-height:1.45;color:#D7D9EA;animation:mi .25s}
+@keyframes mi{from{opacity:0;transform:translateY(6px)}}
+.msg b{font-weight:800;margin-right:6px}
+.msg.me b{color:var(--lime)}.msg.sys{color:#8E92B5;font-size:12px}
+.msg.pick{background:rgba(182,227,74,.12);border-radius:9px;padding:7px 9px}
+.inp{display:flex;gap:8px;padding:12px;border-top:1px solid rgba(255,255,255,.07)}
+.inp input{flex:1;min-width:0;height:42px;border-radius:11px;border:1px solid rgba(255,255,255,.1);background:#1C1F38;color:#fff;padding:0 12px}
+.reacts{display:flex;gap:6px;padding:0 12px 12px}
+.reacts button{flex:1;height:34px;border-radius:10px;background:#1C1F38;font-size:15px}
+.reacts button:hover{background:#262A4A}
+.fly{position:absolute;right:30px;bottom:60px;font-size:24px;animation:fly 1.8s forwards;pointer-events:none}
+@keyframes fly{to{transform:translate(-30px,-220px);opacity:0}}
+.rules{font-size:11px;color:#6F7396;padding:0 14px 12px;line-height:1.5}
+@media (max-width:760px){
+  .lv{display:block;height:auto}
+  .player{margin:10px 0 0;border-radius:0}
+  .top{padding:12px 14px}.top .demo{display:none}
+  .meta{grid-template-columns:1fr;padding:14px 14px 10px}
+  .meta .act{display:flex;gap:8px}.meta .act .btn{flex:1}
+  .eps{display:none}
+  .chat{border-left:0;height:58vh;min-height:380px}
+  .cam{width:30%}
+  .poll{position:fixed;left:12px;right:12px;top:auto;bottom:12px;width:auto;transform:translateY(24px);z-index:50}
+  .poll.on{transform:none}
+}
+</style></head>
+<body>
+<div class="lv">
+  <div class="stage">
+    <div class="top"><div class="mk">아라</div><div><b>아라 2.0 라이브</b><small>중등 · 국어 문해력</small></div><span class="demo">시연 화면 · 12/2(화) 21:00 방송 기준</span></div>
+    <div class="player" id="player">
+      <svg viewBox="0 0 1600 900" xmlns="http://www.w3.org/2000/svg" id="board"></svg>
+      <div class="ov tl"><span class="pill red"><span class="live-dot" style="background:#fff"></span>LIVE</span><span class="pill">👀 <b id="vc">1,310</b>명 시청</span></div>
+      <div class="ov tr"><span class="pill">⏱ <span id="tm">23:41</span> / 60:00</span><span class="pill" style="background:rgba(31,164,99,.85)">✓ 출석 21:00:12</span></div>
+      <div class="cam"><span class="nm">윤슬 쌤 · 캠</span><div class="ini">윤</div><div class="wave"><i></i><i></i><i></i><i></i><i></i></div></div>
+      <div class="poll" id="poll">
+        <span class="chip ind">쌤 퀴즈 · 실시간 투표</span><button class="pclose" onclick="document.getElementById('poll').classList.remove('on')" aria-label="닫기">✕</button>
+        <h4>다음 문장은 이 글에서 어떤 역할일까?<br>「물론 스스로 조절할 권리도 중요하다.」</h4>
+        <button class="op" data-o="0"><i></i><span>① 주장</span><em></em></button>
+        <button class="op" data-o="1"><i></i><span>② 근거</span><em></em></button>
+        <button class="op" data-o="2"><i></i><span>③ 반론</span><em></em></button>
+        <button class="op" data-o="3"><i></i><span>④ 재반박</span><em></em></button>
+        <p class="cap2" id="pollMsg" style="margin-top:10px;font-size:12px;color:var(--ink3)">10초 안에 골라 주세요 · 답은 쌤이 바로 풀어 줘요</p>
+      </div>
+    </div>
+    <div class="meta">
+      <div>
+        <h1>긴 글 해부학 ③ — 문단의 '역할'로 읽기</h1>
+        <div class="sub">시리즈 8주 중 3회 · 학교 진도와 무관 · 다시보기 7일 · 필기는 방송 끝나고 사진으로 올리기</div>
+        <div class="ch"><div class="av">윤</div><div><b>윤슬 쌤 · 국어 문해력·논술</b><small>구독 12.4천 · 시리즈 3개 · 「긴 글 해부학」 누적 9,820명</small></div><button class="btn lime sm" id="subBtn" style="margin-left:8px" onclick="subT(this)">+ 구독</button></div>
+      </div>
+      <div class="act" style="display:flex;gap:8px"><button class="btn sm" style="background:#262A4A;color:#fff" onclick="openPoll()">퀴즈 다시 열기</button><button class="btn sm" style="background:#262A4A;color:#fff" data-shell="mid" data-page="note" onclick="toNote(event)">필기 올리기</button></div>
+    </div>
+    <div class="eps">
+      <button class="ep" onclick="toast('1회 「한 문장으로 줄이기」 다시보기 — 7일 지나 보관함으로 이동했어요')"><small>1회 · 11/18</small><b>한 문장으로 줄이기</b></button>
+      <button class="ep" onclick="toast('2회 「접속어가 길을 알려 준다」 다시보기를 열어요 (6일 남음)')"><small>2회 · 11/25 · 다시보기</small><b>접속어가 길을 알려 준다</b></button>
+      <button class="ep now" onclick="toast('지금 보고 있는 회차예요')"><small>3회 · 오늘 · LIVE</small><b>문단의 역할로 읽기</b></button>
+      <button class="ep" onclick="toast('4회 12/9(화) 21:00 — 알림 예약했어요')"><small>4회 · 12/9 예정</small><b>요약에서 논술로</b></button>
+    </div>
+  </div>
+  <aside class="chat">
+    <div class="hd"><b>채팅</b><span class="chip" style="background:#262A4A;color:#B9BCD8">분당 <b id="cpm" style="margin-left:3px">86</b></span></div>
+    <div class="pin"><small>📌 쌤 픽 · 21:18</small>"반론은 왜 일부러 넣어요?" — 상대 말을 먼저 인정해야 내 주장이 더 세져. 수행 논설문 채점 기준에도 '반론 고려'가 있어!</div>
+    <div class="msgs" id="msgs"></div>
+    <div class="reacts"><button onclick="react('👏')">👏</button><button onclick="react('💡')">💡</button><button onclick="react('🔥')">🔥</button><button onclick="react('❓')">❓</button></div>
+    <div class="inp"><input id="ci" maxlength="60" placeholder="질문은 '?'로 끝내면 쌤 픽 후보로 올라가요" onkeydown="if(event.key==='Enter')send()"><button class="btn lime" onclick="send()">보내기</button></div>
+    <div class="rules">송출형 라이브라 얼굴·마이크는 없어요 · 닉네임은 이름 앞 글자만 · 욕설·연락처는 코치가 바로 가려요</div>
+  </aside>
+</div>
+<script src="app.js"></script>
+<script>
+/* 판서 보드 */
+(function(){
+  var HW="'Nanum Pen Script',cursive",b='';
+  b+='<rect width="1600" height="900" fill="#1E3A2F"/><rect x="30" y="30" width="1540" height="840" rx="14" fill="none" stroke="#6B4F2A" stroke-width="18"/>';
+  b+='<text x="90" y="160" font-family="'+HW+'" font-size="64" fill="#F5F1E6">긴 글 = 문단마다 맡은 \'역할\'이 있다</text>';
+  var rows=[['주장','청소년 SNS 사용 시간은 제한해야 한다','#F7D56B'],['근거','수면 ↓ (통계) · 집중 ↓ (사례)','#9FD6FF'],['반론','스스로 조절할 권리가 있다','#FF9F9F'],['재반박','조절이 안 되니 규칙이 필요하다','#B6E34A']];
+  rows.forEach(function(r,i){var y=225+i*140;
+    b+='<g class="rw" style="opacity:0;transition:opacity .6s" data-i="'+i+'"><rect x="90" y="'+y+'" width="190" height="96" rx="16" fill="none" stroke="'+r[2]+'" stroke-width="5"/>'+
+      '<text x="185" y="'+(y+64)+'" text-anchor="middle" font-family="'+HW+'" font-size="54" fill="'+r[2]+'">'+r[0]+'</text>'+
+      '<text x="320" y="'+(y+64)+'" font-family="'+HW+'" font-size="52" fill="#F5F1E6">'+r[1]+'</text></g>';});
+  b+='<path class="rw" data-i="4" style="opacity:0;transition:opacity .6s" d="M88 553 C 40 580, 40 670, 82 690" stroke="#FF9F9F" stroke-width="6" fill="none"/><path class="rw" data-i="4" style="opacity:0;transition:opacity .6s" d="M70 678 L 88 692 L 66 700" stroke="#FF9F9F" stroke-width="6" fill="none"/>';
+  b+='<text class="rw" data-i="4" style="opacity:0;transition:opacity .6s" x="320" y="820" font-family="'+HW+'" font-size="46" fill="#FFCF5C">↑ 반론을 다시 꺾으면 내 주장이 더 세진다!</text>';
+  document.getElementById('board').innerHTML=b;
+  var k=0;function step(){var el=document.querySelectorAll('#board .rw[data-i="'+k+'"]');el.forEach(function(x){x.style.opacity=1});k++;if(k<5)setTimeout(step,1100)}
+  setTimeout(step,500);
+})();
+/* 시청자 · 시간 */
+var vc=1310,sec=23*60+41;
+setInterval(function(){vc+=Math.round((Math.random()-.35)*9);document.getElementById('vc').textContent=vc.toLocaleString();sec++;document.getElementById('tm').textContent=Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0');document.getElementById('cpm').textContent=70+Math.round(Math.random()*30)},1000);
+/* 채팅 */
+var who=['서*','지*','하*','도*','유*','민*','채*','윤*','준*','다*','시*','예*'];
+var lines=['반론이 왜 필요해요?','아 재반박이 꺾기구나','근거 종류 표 다시 보여 주세요','우리 학교 수행이 딱 이거','통계 어디서 찾아요?','오늘 필기 이렇게 하면 돼요?','쌤 판서 깔끔 👏','주장이랑 결론이 같은 거예요?','논설문 3문단으로 써도 돼요?','💡💡','이거 다음 주 수행에 써먹음','반론 먼저 쓰는 게 국룰'];
+var msgs=document.getElementById('msgs');
+function add(h,cls){var d=document.createElement('div');d.className='msg '+(cls||'');d.innerHTML=h;msgs.appendChild(d);while(msgs.children.length>60)msgs.removeChild(msgs.firstChild);msgs.scrollTop=msgs.scrollHeight}
+add('✓ 출석이 자동으로 체크됐어요 (21:00:12) · 늦게 들어와도 30분 안이면 출석','sys');
+add('📌 쌤: 오늘 배운 4칸 표를 노트에 그대로 옮겨 두세요 — 내일 코치 첨삭 기준이에요','sys');
+var cols=['#9FD6FF','#FFCF5C','#FF9F9F','#B6E34A','#C9B6FF'];
+function bot(){var i=Math.floor(Math.random()*lines.length);add('<b style="color:'+cols[i%5]+'">'+who[Math.floor(Math.random()*who.length)]+'</b>'+lines[i])}
+for(var i=0;i<8;i++)bot();
+setInterval(bot,1700);
+function esc(s){return s.replace(/[<>&]/g,function(c){return{'<':'&lt;','>':'&gt;','&':'&amp;'}[c]})}
+function send(){var i=document.getElementById('ci'),v=i.value.trim();if(!v){toast('채팅을 입력해 주세요');i.focus();return}add('<b>민*</b>'+esc(v),'me');i.value='';
+  if(/[?？]$/.test(v)){setTimeout(function(){add('<b style="color:var(--lime)">쌤 픽 후보</b>"'+esc(v)+'" — 코치가 쌤에게 올렸어요','pick')},900)}}
+function react(e){var p=document.getElementById('player'),s=document.createElement('div');s.className='fly';s.textContent=e;p.appendChild(s);setTimeout(function(){s.remove()},1800)}
+function subT(b){b.textContent=b.textContent.indexOf('✓')<0?'✓ 구독 중':'+ 구독';toast(b.textContent.indexOf('✓')<0?'구독을 취소했어요':'윤슬 쌤 새 시리즈가 열리면 알려 줄게요')}
+/* 실시간 투표 */
+var voted=false;
+function openPoll(){voted=false;document.querySelectorAll('.poll .op').forEach(function(o){o.className='op';o.querySelector('i').style.width=0;o.querySelector('em').textContent=''});document.getElementById('pollMsg').textContent='10초 안에 골라 주세요 · 답은 쌤이 바로 풀어 줘요';document.getElementById('poll').classList.add('on')}
+document.querySelectorAll('.poll .op').forEach(function(o){o.onclick=function(){
+  if(voted){document.getElementById('poll').classList.remove('on');return}voted=true;o.classList.add('me');
+  var p=[6,9,71,14];document.querySelectorAll('.poll .op').forEach(function(x,j){x.querySelector('i').style.width=p[j]+'%';x.querySelector('em').textContent=p[j]+'%';if(j===2)x.classList.add('ok')});
+  document.getElementById('pollMsg').innerHTML=(o.dataset.o==='2'?'<b style="color:var(--mat)">정답!</b> ':'<b style="color:var(--red)">정답은 ③ 반론</b> — ')+'"물론 ~도 중요하다"는 상대 입장을 먼저 인정하는 신호어예요 · 다시 누르면 닫혀요';
+  add((o.dataset.o==='2'?'✓ 퀴즈 정답 — 오늘 기록에 남았어요':'퀴즈 기록이 남았어요 — 코치가 필기 첨삭 때 같이 봐요'),'sys');
+}});
+setTimeout(openPoll,6500);
+function toNote(e){e.preventDefault();e.stopPropagation();shell('mid','note');toast('중등 화면 → 필기 첨삭으로 이동해요')}
+</script>
+</body></html>
