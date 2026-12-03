@@ -29,6 +29,22 @@ body.lo .big{background:linear-gradient(135deg,#FFB020,#FF8A3D)}body.hi .big{bac
 .rt .ic{font-size:28px;line-height:1}.rt b{font-size:14.5px;font-weight:900;letter-spacing:-.03em;margin-top:4px}.rt small{font-size:12px;color:var(--ink3);font-weight:700;line-height:1.4}
 .rt .st{position:absolute;top:12px;right:12px;font-size:11px;font-weight:900;border-radius:99px;padding:3px 8px;background:var(--acc-s);color:var(--acc)}
 .rt button.dn{background:#F1FAF4;border-color:#CDEBD8}.rt button.dn .st{background:var(--mat);color:#fff}
+.wkh{display:flex;align-items:center;gap:8px;margin:22px 0 10px}
+.wkh .sec{margin:0}
+.wkh .seg2{margin-left:auto;display:inline-flex;background:#F3E6CC;border-radius:10px;padding:3px}.wkh .seg2 button{font-size:12px;font-weight:800;padding:6px 12px;border-radius:8px;color:var(--ink3)}.wkh .seg2 button.on{background:#fff;color:var(--ink)}
+.wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;background:#fff;border:1px solid #F3E6CC;border-radius:22px;padding:14px}
+.wk .dc{background:#FFFBF2;border-radius:14px;padding:8px;min-height:170px;display:flex;flex-direction:column;gap:6px}
+.wk .dc.t{background:var(--acc-s);box-shadow:0 0 0 2px var(--acc) inset}
+.wk .dh{display:flex;justify-content:space-between;font-size:12px;font-weight:900;color:var(--ink2);padding:2px 2px 4px}.wk .dc.t .dh{color:var(--acc)}
+.wk .b{display:block;width:100%;text-align:left;border-radius:10px;background:#fff;border:1px solid #F0E2C4;border-left:4px solid var(--c);padding:6px 7px;font-size:11.5px;font-weight:800;line-height:1.3;position:relative}
+.wk .b small{display:block;font-size:10.5px;font-weight:700;color:var(--ink3);margin-top:1px}
+.wk .b.dn{opacity:.5}.wk .b.dn b{text-decoration:line-through}.wk .b.dn:after{content:"✓";position:absolute;right:6px;top:5px;color:var(--mat);font-weight:900}
+.wk .b.sch{background:#F2F5FB;border-color:#D9E1F0;border-left-color:#5B6B8C}
+.wk .b .tg{display:inline-block;font-size:9.5px;font-weight:900;color:#fff;background:#5B6B8C;border-radius:5px;padding:0 5px;margin-right:3px;vertical-align:1px}
+.wk .b.nw{animation:nw 1.8s}
+.wk .ev{font-size:10.5px;font-weight:900;color:#fff;background:#5B6B8C;border-radius:6px;padding:3px 6px;text-align:center}
+.wkl{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px;font-size:11.5px;font-weight:700;color:var(--ink3)}.wkl i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+@media (max-width:760px){.wk{grid-template-columns:repeat(7,128px);overflow-x:auto}}
 .c2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
 .card{border-radius:22px;border-color:#F3E6CC}
 .up{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border-radius:20px;border:3px dashed #FFD48A;background:#FFF6E2;padding:22px;text-align:center;cursor:pointer;min-height:150px}
@@ -118,6 +134,11 @@ body.lo .big{background:linear-gradient(135deg,#FFB020,#FF8A3D)}body.hi .big{bac
   <div class="sec">오늘 할 일 <small id="rtN"></small></div>
   <div class="rt" id="rt"></div>
 
+  <div class="wkh"><div class="sec">📅 주간 시간표 <small>라이브 · 공부 · 특강 · 학교 일정이 한 판에 — 가정통신문을 올리면 학교 일정이 자동으로 들어와요</small></div>
+    <div class="seg2"><button class="on" onclick="wkW=0;renderWk()">이번 주 12/1~7</button><button onclick="wkW=1;renderWk()">다음 주 12/8~14</button></div></div>
+  <div class="wk" id="wk"></div>
+  <div class="wkl"><span><i style="background:#FF3B3B"></i>라이브</span><span><i style="background:#0EA5A4"></i>단어·문장 말하기</span><span><i style="background:#FF8A3D"></i>받아쓰기</span><span><i style="background:#E5484D"></i>공책</span><span><i style="background:#8B5CF6"></i>특강</span><span><i style="background:#94A3B8"></i>금요일 다시</span><span><i style="background:#5B6B8C"></i>학교 일정 (가정통신문)</span></div>
+
   <div class="c2" style="margin-top:16px">
     <div class="card" id="noteCard">
       <div class="hd"><h3>📷 공책 사진 올리기</h3><span class="chip sun" id="upChip">수업 끝나고 한 장</span></div>
@@ -178,7 +199,45 @@ var D={
        {ic:'🎨',c:'#F06292',cat:'그림 교실',t:'오늘은 우주를 그려요',d:'선생님 따라 한 장. 다 그리면 사진 올려요 — 갤러리에 걸려요',when:'금 16:30',day:4,prep:'종이·색연필'},
        {ic:'🎤',c:'#8B5CF6',cat:'영어 노래',t:'영어 동요 따라 부르기',d:'내 마이크는 나만 들려요. 발음만 콕 집어 봐 줘요',when:'목 17:00',day:3,prep:'없음'}]}
 };
-var cur='hi',st=5;
+var cur='hi',st=5,wkW=0,TODAY=2;
+var WC={live:'#FF3B3B',word:'#0EA5A4',word2:'#0EA5A4',dict:'#FF8A3D',note:'#E5484D',sp:'#8B5CF6',re:'#94A3B8',sch:'#5B6B8C'};
+var DN=['월','화','수','목','금','토','일'];
+function mkWk(k){var W=[];for(var i=0;i<14;i++)W.push([]);
+  if(k==='hi'){
+    W[0].push({t:'live',b:'국어 라이브 17:00',s:'독서 논술 ③',dn:1},{t:'note',b:'공책 한 장',s:'라이브 끝나고',dn:1});
+    W[1].push({t:'word',b:'영단어 5개',s:'문장으로',dn:1});
+    W[2].push({t:'live',b:'수학 라이브 17:00',s:'분수의 곱셈 ④',a:'live'},{t:'word',b:'영단어 5개',s:'문장으로',a:'word'},{t:'word2',b:'영어 문장 말하기',s:'오늘 라이브 표현',a:'word2'},{t:'note',b:'공책 한 장',s:'라이브 끝나고',a:'note'});
+    W[3].push({t:'word',b:'영단어 5개',s:'문장으로'});
+    W[4].push({t:'re',b:'금요일 다시',s:'이번 주 틀린 문장·문제'});
+    W[7].push({t:'sch',b:'국어 수행 · 독서 감상문',s:'제출일',tg:'학교'},{t:'live',b:'국어 라이브 17:00',s:'독서 논술 ④'});
+    W[9].push({t:'live',b:'수학 라이브 17:00',s:'분수 ⑤'});W[11].push({t:'re',b:'금요일 다시',s:'틀린 것만'});
+  }else{
+    W[0].push({t:'dict',b:'받아쓰기 5개',s:'3급 연습',dn:1});
+    W[2].push({t:'live',b:'그림책 라이브 16:00',s:'소리 내어 읽기 ②',a:'live'},{t:'note',b:'공책 한 장',s:'그림 + 한 줄',a:'note'});
+    W[3].push({t:'sch',b:'가을 그림 그려 오기',s:'미술',tg:'학교'});
+    W[4].push({t:'re',b:'금요일 다시',s:'틀린 받아쓰기'});
+    W[9].push({t:'live',b:'그림책 라이브 16:00',s:'소리 내어 읽기 ③'});W[11].push({t:'re',b:'금요일 다시',s:'틀린 것만'});
+  }
+  return W}
+var WK={hi:mkWk('hi'),lo:mkWk('lo')};
+function renderWk(){var W=WK[cur],o=wkW*7,h='';
+  document.querySelectorAll('.wkh .seg2 button').forEach(function(b,i){b.classList.toggle('on',i===wkW)});
+  var rt=D[cur].rt;
+  for(var d=0;d<7;d++){var i=o+d,dt=1+i;
+    var sp=D[cur].sp.filter(function(x){return x.on&&x.day===d});
+    var L=W[i].concat(sp.map(function(x){return {t:'sp',b:'특강 '+x.when.split(' ')[1],s:x.t,spx:1}}));
+    h+='<div class="dc'+(i===TODAY?' t':'')+'"><div class="dh"><span>'+DN[d]+'</span><span>'+(i===TODAY?'오늘':'12/'+dt)+'</span></div>'+
+     L.map(function(x,j){var dn=x.dn||(x.a&&rt.some(function(r){return r.a===x.a&&r.dn}));
+       return '<button class="b'+(x.t==='sch'?' sch':'')+(dn?' dn':'')+(x.nw?' nw':'')+'" style="--c:'+WC[x.t]+'" onclick="wkGo('+i+','+j+')"><b>'+(x.tg?'<span class="tg">'+x.tg+'</span>':'')+x.b+'</b><small>'+x.s+'</small></button>'}).join('')+'</div>'}
+  document.getElementById('wk').innerHTML=h;W.forEach(function(a){a.forEach(function(x){x.nw=0})})}
+function wkGo(i,j){var W=WK[cur],d=i%7;var sp=D[cur].sp.filter(function(x){return x.on&&x.day===d});var L=W[i].concat(sp.map(function(x){return {t:'sp',s:x.t,when:x.when}}));var x=L[j];
+  if(x.t==='sch'){x.dn=x.dn?0:1;renderWk();toast(x.dn?'「'+x.b+'」 챙겼어요 ✓':'다시 챙길 일로');return}
+  if(x.dn&&x.t!=='sp'){toast('이미 끝낸 할 일이에요 👍');return}
+  if(i!==TODAY&&x.t!=='sp'&&x.t!=='re'){toast((i<TODAY?'지난 날':DN[d]+'요일')+' 할 일이에요 — 그날 오늘 할 일에 떠요');return}
+  if(x.t==='live')enter();else if(x.t==='word'||x.t==='word2')qOpen(x.t);else if(x.t==='dict')qOpen('dict');
+  else if(x.t==='note')document.getElementById('noteCard').scrollIntoView({behavior:'smooth',block:'center'});
+  else if(x.t==='sp')toast('특강 「'+x.s+'」 — 시작 10분 전에 알려 줄게요');
+  else if(x.t==='re'){if(i>TODAY){toast('금요일에 이번 주 틀린 것만 모아서 다시 물어봐요 — 지금 '+(cur==='hi'?'2':'1')+'개 모였어요')}}}
 function lv(k){cur=k;var d=D[k];document.body.className=k;
   ['hello','who'].forEach(function(x){document.getElementById(x).textContent=d[x]});
   document.getElementById('bWhen').textContent=d.when;document.getElementById('bTitle').textContent=d.title;document.getElementById('bDesc').textContent=d.desc;
@@ -186,13 +245,13 @@ function lv(k){cur=k;var d=D[k];document.body.className=k;
   document.getElementById('lastT').textContent=d.last;document.getElementById('good').textContent=d.good;document.getElementById('fix').textContent=d.fix;
   document.getElementById('spT').innerHTML=d.spT;
   document.querySelectorAll('.top .seg button').forEach(function(b,i){b.classList.toggle('on',(i===0)===(k==='lo'))});
-  renderRt();renderTasks();renderSp();nReset();gReset();
+  wkW=0;renderRt();renderTasks();renderSp();renderWk();nReset();gReset();
 }
 /* 오늘 할 일 */
 function renderRt(){var d=D[cur];var n=d.rt.filter(function(r){return r.dn}).length;
   document.getElementById('rtN').textContent=n+'/'+d.rt.length+' 했어요 · 다 하면 도장 하나';
   document.getElementById('rt').innerHTML=d.rt.map(function(r,i){return '<button class="'+(r.dn?'dn':'')+'" onclick="rtGo('+i+')"><span class="st">'+(r.dn?'✓ 했어요':'오늘')+'</span><span class="ic">'+r.ic+'</span><b>'+r.b+'</b><small>'+r.s+'</small></button>'}).join('')}
-function rtDone(a){var d=D[cur],r=d.rt.filter(function(x){return x.a===a})[0];if(!r||r.dn)return;r.dn=1;renderRt();
+function rtDone(a){var d=D[cur],r=d.rt.filter(function(x){return x.a===a})[0];if(!r||r.dn)return;r.dn=1;renderRt();renderWk();
   if(d.rt.every(function(x){return x.dn})&&st<8){st++;drawSt();toast('오늘 할 일 다 했다! 도장 하나 쾅 🎟')}}
 function rtGo(i){var r=D[cur].rt[i];
   if(r.a==='live')enter();
@@ -232,15 +291,15 @@ function nPen(b){b.remove();var ph=document.getElementById('nPh');ph.classList.r
   setTimeout(function(){ph.insertAdjacentHTML('afterend','<div class="fb good"><span class="ic">👍</span><div><b>코치 선생님 · 12/4 08:00</b><p>5단계를 그래프로 그려서 「절정 = 갈등의 최고조」가 한눈에 보여. 요약에서 소설 3요소와 구성 3요소를 표로 나눠 두면 시험에서 안 헷갈려!</p></div></div>')},300+PEN.length*350)}
 /* 가정통신문 → 읽기 → 우리 아이 학년만 → 챙기기에 넣기 */
 var GN=[
- {y:[36,41],k:'📅 행사',b:'학예회 12/12(금) 10:00 · 강당',s:'학부모 참관 가능',g:[1,6],t:['학예회 · 12/12(금) 10:00','강당 · 엄마 참관 여부 회신 필요']},
- {y:[41,44],k:'🎒 준비물',b:'12/9(화) 미술 — 색종이·풀·가위',s:'전 학년',g:[1,6],t:['준비물 · 색종이·풀·가위','12/9(화) 미술 · 전날 밤 가방에']},
- {y:[44,46.5],k:'🎒 준비물',b:'12/11(목) 음악 — 리코더',s:'3~6학년',g:[3,6],t:['준비물 · 리코더','12/11(목) 음악']},
- {y:[47.5,50],k:'✏️ 평가',b:'받아쓰기 3급 — 12/5(금)',s:'1~2학년',g:[1,2],t:['받아쓰기 3급','12/5(금) · 오늘 할 일에 연습 5개 넣었어요'],rt:'dict'},
- {y:[50,52.7],k:'✏️ 평가',b:'수학 단원평가 「분수의 곱셈」 — 12/10(수)',s:'5학년',g:[5,5],t:['수학 단원평가 · 분수의 곱셈','12/10(수) · 오늘 라이브 ④가 딱 이 단원'],rt:'live'},
- {y:[52.7,57],k:'📚 제출',b:'겨울 독서록 1권 — 12/19(금)까지',s:'전 학년',g:[1,6],t:['겨울 독서록 1권','12/19(금)까지 · 담임 선생님께']},
+ {y:[36,41],k:'📅 행사',b:'학예회 12/12(금) 10:00 · 강당',s:'학부모 참관 가능',g:[1,6],di:11,wb:'학예회 10:00',ws:'강당 · 엄마 참관',t:['학예회 · 12/12(금) 10:00','강당 · 엄마 참관 여부 회신 필요']},
+ {y:[41,44],k:'🎒 준비물',b:'12/9(화) 미술 — 색종이·풀·가위',s:'전 학년',g:[1,6],di:7,wb:'내일 준비물',ws:'색종이·풀·가위 (미술)',t:['준비물 · 색종이·풀·가위','12/9(화) 미술 · 전날 밤 가방에']},
+ {y:[44,46.5],k:'🎒 준비물',b:'12/11(목) 음악 — 리코더',s:'3~6학년',g:[3,6],di:9,wb:'내일 준비물',ws:'리코더 (음악)',t:['준비물 · 리코더','12/11(목) 음악']},
+ {y:[47.5,50],k:'✏️ 평가',b:'받아쓰기 3급 — 12/5(금)',s:'1~2학년',g:[1,2],di:4,wb:'받아쓰기 3급',ws:'학교 시험',t:['받아쓰기 3급','12/5(금) · 오늘 할 일에 연습 5개 넣었어요'],rt:'dict'},
+ {y:[50,52.7],k:'✏️ 평가',b:'수학 단원평가 「분수의 곱셈」 — 12/10(수)',s:'5학년',g:[5,5],di:9,wb:'수학 단원평가',ws:'분수의 곱셈',t:['수학 단원평가 · 분수의 곱셈','12/10(수) · 오늘 라이브 ④가 딱 이 단원'],rt:'live'},
+ {y:[52.7,57],k:'📚 제출',b:'겨울 독서록 1권 — 12/19(금)까지',s:'전 학년',g:[1,6],di:13,wb:'독서록 마감 D-5',ws:'12/19(금)까지',t:['겨울 독서록 1권','12/19(금)까지 · 담임 선생님께']},
  {y:[57,62.5],k:'📅 일정',b:'방학식 12/31(수) · 4교시 후 하교',s:'전 학년',g:[1,6],t:['방학식 · 12/31(수)','4교시 후 하교 · 점심 없음']},
  {y:[64,68],k:'ℹ️ 확인만',b:'독감 예방접종 — 개별 안내 예정',s:'할 일 아님',g:[1,6],info:1},
- {y:[78,91],k:'💌 회신서',b:'학예회 참관 회신서 — 12/5(금)까지',s:'보호자 서명 필요',g:[1,6],t:['학예회 회신서 제출','12/5(금)까지 · 엄마 서명 받아서'],mom:1}
+ {y:[78,91],k:'💌 회신서',b:'학예회 참관 회신서 — 12/5(금)까지',s:'보호자 서명 필요',g:[1,6],di:4,wb:'회신서 내는 날',ws:'엄마 서명 ✍',t:['학예회 회신서 제출','12/5(금)까지 · 엄마 서명 받아서'],mom:1}
 ];
 function gReset(){gId++;document.getElementById('gBox').innerHTML='<label class="up" for="gf" style="min-height:120px"><span class="ic">📄</span><b>가정통신문 · 알림장 찍어 올리기</b><small>준비물 · 숙제 · 평가 · 행사 · 회신서를 대신 챙겨요</small></label><input id="gf" type="file" accept="image/*,.pdf" class="hide" onchange="gUp(this)"><button class="btn soft smp" onclick="gRun(\'img/notice_sample.jpg\',true)">예시 가정통신문으로 해보기</button>'}
 function gUp(inp){var f=inp.files[0];if(!f)return;if(/^image\//.test(f.type)){var r=new FileReader();r.onload=function(){gRun(r.result,false)};r.readAsDataURL(f)}else gRun('img/notice_sample.jpg',false)}
@@ -261,11 +320,12 @@ function gApply(b){var g=D[cur].g,c=0,mom=0;
   GN.forEach(function(x,i){var e=document.querySelector('#gx'+i+' input');if(!e||!e.checked)return;
     if(D[cur].tasks.some(function(t){return t[0]===x.t[0]}))return;
     D[cur].tasks.unshift([x.t[0],x.t[1],0,1,x.mom]);c++;if(x.mom)mom++;
+    if(x.di!==undefined)WK[cur][x.di].unshift({t:'sch',b:x.wb,s:x.ws,tg:'통신문',nw:1});
     if(x.rt==='dict'&&!D[cur].rt.some(function(r){return r.a==='dict'}))D[cur].rt.splice(1,0,{ic:'✏️',b:'받아쓰기 5개',s:'12/5 받아쓰기 대비',a:'dict'});});
   document.querySelectorAll('#gSt span').forEach(function(x){x.className='dn'});
-  b.disabled=true;b.textContent='✓ '+c+'개 넣었어요';renderTasks();renderRt();
+  b.disabled=true;b.textContent='✓ '+c+'개 넣었어요 · 주간 시간표에도';renderTasks();renderRt();wkW=1;renderWk();
   toast(c?c+'개를 학교 챙기기에 넣었어요'+(mom?' · 회신서는 엄마에게 알림톡이 갔어요':''):'이미 다 들어가 있어요');
-  document.getElementById('tasks').scrollIntoView({behavior:'smooth',block:'center'})}
+  document.getElementById('wk').scrollIntoView({behavior:'smooth',block:'center'})}
 function renderTasks(){var T=D[cur].tasks;
   document.getElementById('tkN').textContent=T.filter(function(t){return t[2]}).length+'/'+T.length+' 완료';
   document.getElementById('tasks').innerHTML=T.map(function(t,i){var h='<button class="tsk'+(t[2]?' done':'')+(t[3]?' nw':'')+'" onclick="tk('+i+')"><span class="ck">'+(t[2]?'✓':'')+'</span><div><b>'+t[0]+'</b><small>'+t[1]+'</small></div>'+(t[4]?'<span class="who">엄마 서명</span>':'')+'</button>';t[3]=0;return h}).join('')}
@@ -273,10 +333,10 @@ function tk(i){var t=D[cur].tasks[i];t[2]=t[2]?0:1;renderTasks();toast(t[2]?'다
 /* 특강 */
 function renderSp(){document.getElementById('sp').innerHTML=D[cur].sp.map(function(x,i){return '<div class="card"><div class="ic" style="background:'+x.c+'1A">'+x.ic+'</div><span class="cat" style="color:'+x.c+'">'+x.cat+'</span><h4>'+x.t+'</h4><p>'+x.d+'</p><span class="meta">매주 '+x.when+' · 40분 · 준비물 '+x.prep+'</span><button class="btn '+(x.on?'on':'soft')+' sm" onclick="spTake('+i+')">'+(x.on?'✓ 신청함 · 오늘 할 일에 담김':'신청하기')+'</button></div>'}).join('')}
 function spTake(i){var L=D[cur].sp,x=L[i];
-  if(x.on){x.on=0;D[cur].rt=D[cur].rt.filter(function(r){return r.spi!==x.t});renderSp();renderRt();toast('신청을 취소했어요');return}
+  if(x.on){x.on=0;D[cur].rt=D[cur].rt.filter(function(r){return r.spi!==x.t});renderSp();renderRt();renderWk();toast('신청을 취소했어요');return}
   var clash=L.filter(function(y){return y.on&&y.day===x.day})[0];
   if(clash&&!confirm('같은 요일에 「'+clash.t+'」도 신청했어요. 둘 다 들을까요?'))return;
-  x.on=1;if(!D[cur].rt.some(function(r){return r.spi===x.t}))D[cur].rt.push({ic:x.ic,b:'특강 · '+x.when,s:x.t,a:'sp',spi:x.t});renderSp();renderRt();
+  x.on=1;renderWk();if(!D[cur].rt.some(function(r){return r.spi===x.t}))D[cur].rt.push({ic:x.ic,b:'특강 · '+x.when,s:x.t,a:'sp',spi:x.t});renderSp();renderRt();
   toast('「'+x.t+'」 신청! 매주 '+x.when+' — 10분 전에 알려 줄게요')}
 /* 받아쓰기 · 영단어 (말해보카식) */
 var QD={
