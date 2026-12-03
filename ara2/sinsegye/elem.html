@@ -161,7 +161,7 @@ function esc(s){return String(s).replace(/[<>&"']/g,function(c){return{'<':'&lt;
 var D={
  hi:{g:5,hello:'서윤아, 오늘은 수학 라이브 날!',who:'초5 · 고학년 · 한 번에 40분 · 주 2회 · 한빛초',when:'오늘 17:00 · 40분',title:'분수가 보이는 수학 ④ — 피자로 나누면 쉬워져',desc:'다음 주 수학 단원평가(분수의 곱셈)랑 딱 맞는 회차예요',av:'도',t:'도윤 쌤',v:'친구 940명이 같이 봐요',last:'독서 논술 ③ · 12/2',
    good:'주인공 마음이 바뀐 장면을 화살표로 이어 쓴 게 아주 좋아요!',fix:'"왜 그렇게 생각했는지"를 한 줄만 더 써 보자. 다음 시간 첫 질문이에요.',
-   rt:[{ic:'▶️',b:'수학 라이브 17:00',s:'분수의 곱셈 ④ · 40분',a:'live'},{ic:'🔤',b:'영단어 5개',s:'문장 빈칸 → 듣기 → 따라 읽기 → 점수',a:'word'},{ic:'🎧',b:'영어 받아쓰기 5문장',s:'듣고 영어 문장 쓰기',a:'dict'},{ic:'📷',b:'공책 한 장 올리기',s:'라이브 끝나고 · 내일 아침 첨삭',a:'note'}],
+   rt:[{ic:'▶️',b:'수학 라이브 17:00',s:'분수의 곱셈 ④ · 40분',a:'live'},{ic:'🔤',b:'영단어 5개',s:'문장 빈칸 → 원어민 → 따라 읽기 → 점수',a:'word'},{ic:'🗣️',b:'영어 문장 말하기 5개',s:'오늘 라이브 표현 · 빈칸 → 원어민 → 따라 읽기',a:'word2'},{ic:'📷',b:'공책 한 장 올리기',s:'라이브 끝나고 · 내일 아침 첨삭',a:'note'}],
    tasks:[['국어 수행 · 독서 감상문','12/8(월) 제출 · 코치가 초안 봐 줘요',0],['독서록 1권','11월 · 완료',1]],
    spT:'학습 연결 특강 <small>초4~6 · 학교 공부랑 이어지는 것만 · 신청하면 오늘 할 일에 담겨요</small>',
    sp:[{ic:'✍️',c:'#3A3D8F',cat:'글쓰기',t:'독서록, 10분 만에 끝내는 법',d:'"재미있었다"에서 멈추는 친구용. 3문단 틀 하나면 끝 — 쓴 건 올리면 AI가 먼저 봐 줘요',when:'토 11:00',day:5,prep:'없음'},
@@ -196,7 +196,7 @@ function rtDone(a){var d=D[cur],r=d.rt.filter(function(x){return x.a===a})[0];if
   if(d.rt.every(function(x){return x.dn})&&st<8){st++;drawSt();toast('오늘 할 일 다 했다! 도장 하나 쾅 🎟')}}
 function rtGo(i){var r=D[cur].rt[i];
   if(r.a==='live')enter();
-  else if(r.a==='word')qOpen('word');
+  else if(r.a==='word'||r.a==='word2')qOpen(r.a);
   else if(r.a==='dict')qOpen('dict');
   else if(r.a==='note'){document.getElementById('noteCard').scrollIntoView({behavior:'smooth',block:'center'})}
   else if(r.a==='sp'){document.getElementById('sp').scrollIntoView({behavior:'smooth',block:'center'});toast('토요일 10:00 특강 — 냉장고 자석 하나 미리 찾아 두자!')}}
@@ -281,34 +281,35 @@ function spTake(i){var L=D[cur].sp,x=L[i];
 /* 받아쓰기 · 영단어 (말해보카식) */
 var QD={
  dict_lo:[{w:'깨끗이',h:'맞춤법 주의 — "깨끗히" 아니에요'},{w:'며칠',h:'"몇일"이 아니에요'},{w:'설거지',h:'"설겆이" 아니에요'},{w:'우리 집 강아지',h:'띄어쓰기 3칸'},{w:'금세 끝났다',h:'"금새" 아니에요'}],
- dict_hi:[{w:'I have a dog.',ko:'나는 개를 키워요.'},{w:'She goes to school.',ko:'그녀는 학교에 가요.'},{w:'What time is it?',ko:'몇 시예요?'},{w:'My favorite color is blue.',ko:'내가 좋아하는 색은 파랑이에요.'},{w:'We played soccer yesterday.',ko:'우리는 어제 축구를 했어요.'}],
+ word2:[{pre:'I have',ans:'already',post:'finished my homework.',ko:'나 숙제 <em>벌써</em> 끝냈어.'},{pre:'Can you',ans:'help',post:'me with this?',ko:'이거 좀 <em>도와줄</em> 수 있어?'},{pre:'What time do you',ans:'usually',post:'get up?',ko:'너는 <em>보통</em> 몇 시에 일어나?'},{pre:'I',ans:'think',post:'this answer is right.',ko:'이 답이 맞다고 <em>생각해</em>.'},{pre:'Half of the pizza',ans:'is',post:'left.',ko:'피자 반이 남았<em>어</em>.'}],
  word:[{pre:"Let's",ans:'buy',post:'some chocolate.',ko:'초콜릿 좀 <em>사자</em>.'},{pre:'I want to',ans:'drink',post:'some water.',ko:'물 좀 <em>마시고</em> 싶어.'},{pre:'The',ans:'tiger',post:'is very big.',ko:'그 <em>호랑이</em>는 정말 커.'},{pre:'I am',ans:'happy',post:'today.',ko:'나 오늘 <em>행복해</em>.'},{pre:'This',ans:'apple',post:'is sweet.',ko:'이 <em>사과</em>는 달아.'}]
 };
-var Q=null,qi=0,qm='',qtries=0,qok=0,qrec=false,qtm=null;
-function qOpen(m){qm=m;qi=0;qok=0;
-  Q=m==='word'?QD.word:(cur==='lo'?QD.dict_lo:QD.dict_hi);
-  document.getElementById('qT').textContent=m==='word'?'영단어 5개 — 문장으로 외우기':(cur==='lo'?'받아쓰기 3급 연습':'영어 받아쓰기 5문장');
-  document.getElementById('qS').textContent=m==='word'?'한글 문장을 보고 빈칸 채우기 → 원어민 문장 듣기 → 따라 읽기 → 발음 점수':(cur==='lo'?'선생님 목소리를 듣고 그대로 써요 · 맞춤법이 헷갈리는 말만 골랐어요':'듣고 영어 문장을 그대로 써요 · 마침표·물음표까지');
+var Q=null,qi=0,qm='',qa='',qtries=0,qok=0,qrec=false,qtm=null;
+function qOpen(m){qa=m;qm=m==='word2'?'word':m;qi=0;qok=0;
+  Q=m==='word2'?QD.word2:m==='word'?QD.word:QD.dict_lo;
+  document.getElementById('qT').textContent=m==='word2'?'영어 문장 말하기 5개 — 오늘 라이브 표현':m==='word'?'영단어 5개 — 문장으로 외우기':'받아쓰기 3급 연습';
+  document.getElementById('qS').textContent=qm==='word'?'한글 문장을 보고 빈칸 채우기 → 원어민 문장 듣기 → 따라 읽기 → 발음 점수':(cur==='lo'?'선생님 목소리를 듣고 그대로 써요 · 맞춤법이 헷갈리는 말만 골랐어요':'듣고 영어 문장을 그대로 써요 · 마침표·물음표까지');
   qRender();openM('mQ')}
-function qRender(){var c=Q[qi];qtries=0;
+function qRender(){var c=Q[qi];qtries=0;qh=0;
   document.getElementById('qPg').innerHTML=Q.map(function(_,j){return '<i class="'+(j<qi?'d':j===qi?'c':'')+'"></i>'}).join('');
   document.getElementById('qSay').classList.remove('on');document.getElementById('qScr').classList.remove('on');document.getElementById('qScrT').textContent='';
-  if(qm==='word'){document.getElementById('qKo').innerHTML='<div class="ko">'+c.ko+'</div>';document.getElementById('qSen').innerHTML=c.pre+' <input id="qIn" autocomplete="off" onkeydown="if(event.key===\'Enter\')qCheck()"> '+c.post;document.getElementById('qHint').textContent='빈칸에 들어갈 영어 단어를 써요';}
+  if(qm==='word'){document.getElementById('qKo').innerHTML='<div class="ko">'+c.ko+'</div>';document.getElementById('qSen').innerHTML=c.pre+' <input id="qIn" autocomplete="off" onkeydown="if(event.key===\'Enter\')qCheck()"> '+c.post;document.getElementById('qHint').textContent='빈칸에 들어갈 영어 단어 하나를 써요 · 막히면 힌트';}
   else{document.getElementById('qKo').innerHTML=c.ko?'<div class="ko">'+c.ko+'</div>':'';document.getElementById('qSen').innerHTML='<input id="qIn" class="wide" autocomplete="off" placeholder="듣고 쓰기" onkeydown="if(event.key===\'Enter\')qCheck()">';document.getElementById('qHint').textContent='🔊 버튼을 누르면 다시 불러 줘요';setTimeout(qSpeak,300)}
   document.getElementById('qActs').innerHTML=(qm==='word'?'<button class="btn ghost" onclick="qHintShow()">❓ 힌트</button>':'<button class="btn ghost" onclick="qSpeak()">🔊 다시 듣기</button>')+'<button class="btn pri" onclick="qCheck()">✔ 확인</button>';
   setTimeout(function(){var x=document.getElementById('qIn');if(x)x.focus()},100)}
 function qTxt(){var c=Q[qi];return qm==='word'?c.pre+' '+c.ans+' '+c.post:c.w}
 function qSpeak(){var c=Q[qi];try{var u=new SpeechSynthesisUtterance(qTxt());u.lang=(qm==='dict'&&cur==='lo')?'ko-KR':'en-US';u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(_){}toast('🔊 "'+qTxt()+'"')}
-function qHintShow(){var a=Q[qi].ans;document.getElementById('qHint').innerHTML='첫 글자 <b>'+a[0]+'</b> · '+a.length+'글자'}
+function qHintShow(){var a=Q[qi].ans;qh=(qh||0)+1;document.getElementById('qHint').innerHTML=qh===1?'첫 글자 <b>'+a[0]+'</b> · '+a.length+'글자':'<b>'+a.slice(0,Math.ceil(a.length/2))+'</b>'+'○'.repeat(a.length-Math.ceil(a.length/2))+' · 한 번 더 누르면 소리로 들려줘요';if(qh>=3){try{var u=new SpeechSynthesisUtterance(a);u.lang='en-US';u.rate=.8;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(_){}toast('🔊 "'+a+'"')}}
+var qh=0;
 function nz(t){return (t||'').toLowerCase().replace(/[.,!?\s]/g,'')}
 function qCheck(){var c=Q[qi],e=document.getElementById('qIn'),v=e.value;if(!v.trim()){toast('먼저 써 봐요');e.focus();return}
   var ans=qm==='word'?c.ans:c.w;qtries++;
   if(nz(v)===nz(ans)){e.className=(e.className.indexOf('wide')>=0?'wide ':'')+'ok';e.readOnly=true;if(qtries===1)qok++;
     document.getElementById('qHint').innerHTML='<b style="color:var(--mat)">정답!</b> '+(qm==='word'?'원어민 문장을 듣고 따라 읽어 봐요':(c.h?c.h:'잘 들었어요'));
     document.getElementById('qActs').innerHTML='';
-    if(qm==='word'||cur==='hi'){document.getElementById('qSay').classList.add('on');qSpeak()}else qNextBtn()}
+    if(qm==='word'){document.getElementById('qSay').classList.add('on');qSpeak()}else qNextBtn()}
   else{e.classList.add('no');setTimeout(function(){e.classList.remove('no')},400);
-    document.getElementById('qHint').innerHTML=qtries>=2?'정답은 <b>'+ans+'</b> — 보고 한 번 써 봐요 (금요일에 다시 나와요)':(c.h&&qm==='dict'?'한 번 더! 힌트: '+c.h:'아쉬워요 — 한 번 더!')}}
+    document.getElementById('qHint').innerHTML=qtries>=2?'정답은 <b>'+ans+'</b> — 보고 한 번 써 봐요 (금요일에 다시 나와요)':(c.h&&qm==='dict'?'한 번 더! 힌트: '+c.h:'아쉬워요 — 한 번 더! 막히면 ❓ 힌트')}}
 function qRec(){var m=document.getElementById('qMic');if(qrec)return;qrec=true;m.classList.add('rec');m.textContent='■';document.getElementById('qMicT').textContent='듣는 중… 따라 읽어요';
   var real=false;try{navigator.mediaDevices.getUserMedia({audio:true}).then(function(s){real=true;setTimeout(function(){s.getTracks().forEach(function(t){t.stop()})},3000)}).catch(function(){})}catch(_){}
   qtm=setTimeout(function(){qrec=false;m.classList.remove('rec');m.textContent='🎙';var sc=76+Math.round(Math.random()*22);
@@ -317,7 +318,7 @@ function qRec(){var m=document.getElementById('qMic');if(qrec)return;qrec=true;m
     document.getElementById('qMicT').textContent='다시 하려면 🎙';qNextBtn()},3000)}
 function qNextBtn(){document.getElementById('qActs').innerHTML='<button class="btn pri" onclick="qNext()">'+(qi<Q.length-1?'다음 →':'끝!')+'</button>'}
 function qNext(){if(qi<Q.length-1){qi++;qRender();return}
-  closeM('mQ');rtDone(qm);toast((qm==='word'?'영단어':'받아쓰기')+' '+qok+'/'+Q.length+' 한 번에 맞혔어요! 틀린 건 금요일에 다시 나와요')}
+  closeM('mQ');rtDone(qa);toast((qa==='word2'?'영어 문장 말하기':qm==='word'?'영단어':'받아쓰기')+' '+qok+'/'+Q.length+' 한 번에 맞혔어요! 틀린 건 금요일에 다시 나와요')}
 function drawSt(){var h='';for(var i=0;i<8;i++)h+='<span class="'+(i<st?'on':'')+'">'+(i<st?['⭐','🍀','🌈','🐣','🎈','🍓','🌻','🚀'][i]:'')+'</span>';document.getElementById('stamps').innerHTML=h;document.getElementById('stN').textContent=st}
 function enter(){rtDone('live');toast('라이브에 들어가요 — 들어가면 출석 도장이 자동으로 찍혀요');setTimeout(function(){shell('live')},700)}
 lv('hi');drawSt();
